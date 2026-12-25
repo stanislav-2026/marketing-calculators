@@ -1,0 +1,22 @@
+{
+  "name": "@pirogov/marketing-calculators",
+  "version": "1.0.0",
+  "description": "Seven marketing calculators as pure functions: Google Ads budget, CAC, LTV, break-even ROAS, CPM/CPC/CTR, Shopify profit and A/B tests.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Stanislav Pirogov (https://staspirogov.pro/about/)",
+  "homepage": "https://staspirogov.pro/tools/",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" }, "./schemas.json": "./dist/schemas.json" },
+  "files": ["dist", "README.md", "LICENSE", "CHANGELOG.md"],
+  "engines": { "node": ">=20" },
+  "keywords": ["marketing-calculators", "roas", "customer-acquisition-cost", "google-ads", "ecommerce", "ab-testing", "ltv", "cpm"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/write-schemas.mjs",
+    "test": "node --test ../../tests/*.test.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": { "typescript": "5.9.3", "@types/node": "24.10.1" }
+}

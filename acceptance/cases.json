@@ -1,0 +1,1164 @@
+{
+  "schemaVersion": 1,
+  "percentUnit": "percentage points on 0..100 scale for rates, 3 means 3%",
+  "tolerance": {
+    "absolute": 0.000001,
+    "relative": 1e-9
+  },
+  "cases": [
+    {
+      "id": "BUD-01",
+      "name": "Site example: plan for a customer target and forecast for a given budget",
+      "tool": "calculate_google_ads_budget",
+      "input": {
+        "currency": "USD",
+        "customers": 10,
+        "close_rate_pct": 20,
+        "conversion_rate_pct": 5,
+        "cpc": 4,
+        "contribution_per_customer": 900,
+        "monthly_fee": 0,
+        "available_ad_spend": 2000
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "leads": 50,
+          "clicks": 1000,
+          "monthly_ad_spend": 4000,
+          "daily_ad_spend": 131.57894736842107,
+          "cpl": 80,
+          "paid_cac": 400,
+          "profit_after_ads": 5000,
+          "break_even_cpc": 9,
+          "forecast_customers": 5
+        }
+      }
+    },
+    {
+      "id": "BUD-02",
+      "name": "A management fee lowers the break-even click price",
+      "tool": "calculate_google_ads_budget",
+      "input": {
+        "currency": "USD",
+        "customers": 10,
+        "close_rate_pct": 20,
+        "conversion_rate_pct": 5,
+        "cpc": 4,
+        "contribution_per_customer": 900,
+        "monthly_fee": 500,
+        "available_ad_spend": 2000
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "monthly_ad_spend": 4000,
+          "cost_per_customer_with_fee": 450,
+          "profit_after_ads": 4500,
+          "break_even_cpc": 8.5
+        }
+      }
+    },
+    {
+      "id": "BUD-03",
+      "name": "Purchase straight after the click",
+      "tool": "calculate_google_ads_budget",
+      "input": {
+        "currency": "USD",
+        "customers": 20,
+        "close_rate_pct": 100,
+        "conversion_rate_pct": 2,
+        "cpc": 1.75,
+        "contribution_per_customer": 900,
+        "monthly_fee": 0,
+        "available_ad_spend": 2000
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "clicks": 1000,
+          "monthly_ad_spend": 1750,
+          "paid_cac": 87.5
+        }
+      }
+    },
+    {
+      "id": "BUD-04",
+      "name": "Rounding is for display only",
+      "tool": "calculate_google_ads_budget",
+      "input": {
+        "currency": "USD",
+        "customers": 1,
+        "close_rate_pct": 30,
+        "conversion_rate_pct": 3,
+        "cpc": 2,
+        "contribution_per_customer": 900,
+        "monthly_fee": 0,
+        "available_ad_spend": 2000
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "leads": 3.3333333333333335,
+          "clicks": 111.11111111111111,
+          "monthly_ad_spend": 222.22222222222223
+        }
+      }
+    },
+    {
+      "id": "BUD-05",
+      "name": "Zero close rate",
+      "tool": "calculate_google_ads_budget",
+      "input": {
+        "currency": "USD",
+        "customers": 10,
+        "close_rate_pct": 0,
+        "conversion_rate_pct": 5,
+        "cpc": 4,
+        "contribution_per_customer": 900,
+        "monthly_fee": 0,
+        "available_ad_spend": 2000
+      },
+      "expect": {
+        "ok": false,
+        "error": {
+          "code": "ZERO_RATE"
+        }
+      }
+    },
+    {
+      "id": "BUD-06",
+      "name": "Negative CPC",
+      "tool": "calculate_google_ads_budget",
+      "input": {
+        "currency": "USD",
+        "customers": 10,
+        "close_rate_pct": 20,
+        "conversion_rate_pct": 5,
+        "cpc": -0.01,
+        "contribution_per_customer": 900,
+        "monthly_fee": 0,
+        "available_ad_spend": 2000
+      },
+      "expect": {
+        "ok": false,
+        "error": {
+          "code": "OUT_OF_RANGE"
+        }
+      }
+    },
+    {
+      "id": "CAC-01",
+      "name": "Site example: limits, revenue and profit",
+      "tool": "calculate_cac",
+      "input": {
+        "currency": "USD",
+        "order_value": 1000,
+        "gross_margin_pct": 40,
+        "orders_12m": 1.5,
+        "close_rate_pct": 20,
+        "conversion_rate_pct": 3,
+        "customers": 20,
+        "shipping": 0,
+        "fees_returns_pct": 0,
+        "monthly_fee": 0,
+        "income_tax_pct": 0,
+        "ad_share_pct": 30
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "contribution_12m": 600,
+          "max_paid_cac": 180,
+          "first_order_limit": 120,
+          "max_cpl": 36,
+          "max_cpc": 1.08,
+          "budget_limit": 3600,
+          "profit_after_marketing": 8400
+        }
+      }
+    },
+    {
+      "id": "CAC-02",
+      "name": "Shipping, fees and returns",
+      "tool": "calculate_cac",
+      "input": {
+        "currency": "USD",
+        "order_value": 1000,
+        "gross_margin_pct": 40,
+        "orders_12m": 1.5,
+        "close_rate_pct": 20,
+        "conversion_rate_pct": 3,
+        "customers": 20,
+        "shipping": 30,
+        "fees_returns_pct": 5,
+        "monthly_fee": 0,
+        "income_tax_pct": 0,
+        "ad_share_pct": 30
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "contribution_12m": 480,
+          "max_paid_cac": 144,
+          "max_cpl": 28.8,
+          "max_cpc": 0.864
+        }
+      }
+    },
+    {
+      "id": "CAC-03",
+      "name": "Actual spend on new customers and a management fee",
+      "tool": "calculate_cac",
+      "input": {
+        "currency": "USD",
+        "order_value": 1000,
+        "gross_margin_pct": 40,
+        "orders_12m": 1.5,
+        "close_rate_pct": 20,
+        "conversion_rate_pct": 3,
+        "customers": 20,
+        "shipping": 0,
+        "fees_returns_pct": 0,
+        "monthly_fee": 300,
+        "income_tax_pct": 0,
+        "ad_share_pct": 30,
+        "actual_spend": 3000,
+        "actual_new_customers": 15
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "actual_paid_cac": 200,
+          "actual_cac_with_fee": 220,
+          "max_paid_cac": 180,
+          "profit_after_marketing": 8100
+        }
+      }
+    },
+    {
+      "id": "CAC-04",
+      "name": "No new customers from ads",
+      "tool": "calculate_cac",
+      "input": {
+        "currency": "USD",
+        "order_value": 1000,
+        "gross_margin_pct": 40,
+        "orders_12m": 1.5,
+        "close_rate_pct": 20,
+        "conversion_rate_pct": 3,
+        "customers": 20,
+        "shipping": 0,
+        "fees_returns_pct": 0,
+        "monthly_fee": 0,
+        "income_tax_pct": 0,
+        "ad_share_pct": 30,
+        "actual_spend": 3000,
+        "actual_new_customers": 0
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "actual_paid_cac": null
+        },
+        "warnings": [
+          "NO_NEW_CUSTOMERS"
+        ]
+      }
+    },
+    {
+      "id": "CAC-05",
+      "name": "No budget because contribution is negative",
+      "tool": "calculate_cac",
+      "input": {
+        "currency": "USD",
+        "order_value": 1000,
+        "gross_margin_pct": 40,
+        "orders_12m": 1.5,
+        "close_rate_pct": 20,
+        "conversion_rate_pct": 3,
+        "customers": 20,
+        "shipping": 450,
+        "fees_returns_pct": 0,
+        "monthly_fee": 0,
+        "income_tax_pct": 0,
+        "ad_share_pct": 30
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "contribution_12m": -75,
+          "max_paid_cac": 0,
+          "max_cpl": 0,
+          "max_cpc": 0
+        },
+        "warnings": [
+          "NON_POSITIVE_CONTRIBUTION"
+        ]
+      }
+    },
+    {
+      "id": "CAC-06",
+      "name": "Ad share outside the range",
+      "tool": "calculate_cac",
+      "input": {
+        "currency": "USD",
+        "order_value": 1000,
+        "gross_margin_pct": 40,
+        "orders_12m": 1.5,
+        "close_rate_pct": 20,
+        "conversion_rate_pct": 3,
+        "customers": 20,
+        "shipping": 0,
+        "fees_returns_pct": 0,
+        "monthly_fee": 0,
+        "income_tax_pct": 0,
+        "ad_share_pct": 110
+      },
+      "expect": {
+        "ok": false,
+        "error": {
+          "code": "OUT_OF_RANGE"
+        }
+      }
+    },
+    {
+      "id": "LTV-01",
+      "name": "Site example: LTV and payback",
+      "tool": "calculate_ltv",
+      "input": {
+        "currency": "USD",
+        "order_value": 120,
+        "orders_per_year": 4,
+        "margin_pct": 45,
+        "annual_churn_pct": 40,
+        "paid_cac": 135,
+        "ad_share_pct": 30
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "horizon_years": 2.5,
+          "lifetime_revenue": 1200,
+          "ltv_profit": 540,
+          "max_paid_cac": 162,
+          "ltv_cac_ratio": 4,
+          "payback_months": 7.5
+        }
+      }
+    },
+    {
+      "id": "LTV-02",
+      "name": "Horizon capped at 5 years",
+      "tool": "calculate_ltv",
+      "input": {
+        "currency": "USD",
+        "order_value": 120,
+        "orders_per_year": 4,
+        "margin_pct": 45,
+        "annual_churn_pct": 5,
+        "paid_cac": 135,
+        "ad_share_pct": 30
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "horizon_years": 5,
+          "ltv_profit": 1080
+        },
+        "warnings": [
+          "HORIZON_CAPPED"
+        ]
+      }
+    },
+    {
+      "id": "LTV-03",
+      "name": "Zero churn with the horizon cap",
+      "tool": "calculate_ltv",
+      "input": {
+        "currency": "USD",
+        "order_value": 120,
+        "orders_per_year": 4,
+        "margin_pct": 45,
+        "annual_churn_pct": 0,
+        "paid_cac": 135,
+        "ad_share_pct": 30
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "horizon_years": 5,
+          "ltv_profit": 1080
+        },
+        "warnings": [
+          "HORIZON_CAPPED"
+        ]
+      }
+    },
+    {
+      "id": "LTV-04",
+      "name": "Every customer leaves in the first year",
+      "tool": "calculate_ltv",
+      "input": {
+        "currency": "USD",
+        "order_value": 120,
+        "orders_per_year": 4,
+        "margin_pct": 45,
+        "annual_churn_pct": 100,
+        "paid_cac": 135,
+        "ad_share_pct": 30
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "horizon_years": 1,
+          "ltv_profit": 216
+        }
+      }
+    },
+    {
+      "id": "LTV-05",
+      "name": "No acquisition cost",
+      "tool": "calculate_ltv",
+      "input": {
+        "currency": "USD",
+        "order_value": 120,
+        "orders_per_year": 4,
+        "margin_pct": 45,
+        "annual_churn_pct": 40,
+        "paid_cac": 0,
+        "ad_share_pct": 30
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "ltv_cac_ratio": null,
+          "payback_months": 0
+        },
+        "warnings": [
+          "ZERO_CAC"
+        ]
+      }
+    },
+    {
+      "id": "LTV-06",
+      "name": "Zero margin",
+      "tool": "calculate_ltv",
+      "input": {
+        "currency": "USD",
+        "order_value": 120,
+        "orders_per_year": 4,
+        "margin_pct": 0,
+        "annual_churn_pct": 40,
+        "paid_cac": 135,
+        "ad_share_pct": 30
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "ltv_profit": 0,
+          "max_paid_cac": 0,
+          "payback_months": null
+        },
+        "warnings": [
+          "NO_PAYBACK"
+        ]
+      }
+    },
+    {
+      "id": "LTV-07",
+      "name": "Invalid churn",
+      "tool": "calculate_ltv",
+      "input": {
+        "currency": "USD",
+        "order_value": 120,
+        "orders_per_year": 4,
+        "margin_pct": 45,
+        "annual_churn_pct": 101,
+        "paid_cac": 135,
+        "ad_share_pct": 30
+      },
+      "expect": {
+        "ok": false,
+        "error": {
+          "code": "OUT_OF_RANGE"
+        }
+      }
+    },
+    {
+      "id": "ROAS-01",
+      "name": "Site example: break-even and target",
+      "tool": "calculate_break_even_roas",
+      "input": {
+        "currency": "USD",
+        "order_value": 80,
+        "product_cost": 32,
+        "fulfilment": 8,
+        "payment_pct": 3,
+        "other_variable_pct": 5,
+        "target_profit_pct": 10,
+        "ad_sales": 3000,
+        "ad_spend": 1000
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "contribution": 33.6,
+          "contribution_margin_pct": 42,
+          "break_even_roas": 2.380952380952381,
+          "target_roas": 3.125,
+          "break_even_cpa": 33.6,
+          "actual_roas": 3,
+          "profit_after_ads": 260
+        }
+      }
+    },
+    {
+      "id": "ROAS-02",
+      "name": "Profit target equal to the contribution margin",
+      "tool": "calculate_break_even_roas",
+      "input": {
+        "currency": "USD",
+        "order_value": 80,
+        "product_cost": 32,
+        "fulfilment": 8,
+        "payment_pct": 3,
+        "other_variable_pct": 5,
+        "target_profit_pct": 42,
+        "ad_sales": 3000,
+        "ad_spend": 1000
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "target_roas": null,
+          "break_even_roas": 2.380952380952381
+        },
+        "warnings": [
+          "UNREACHABLE_TARGET"
+        ]
+      }
+    },
+    {
+      "id": "ROAS-03",
+      "name": "Zero contribution per order",
+      "tool": "calculate_break_even_roas",
+      "input": {
+        "currency": "USD",
+        "order_value": 80,
+        "product_cost": 65.6,
+        "fulfilment": 8,
+        "payment_pct": 3,
+        "other_variable_pct": 5,
+        "target_profit_pct": 10,
+        "ad_sales": 3000,
+        "ad_spend": 1000
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "contribution": 0,
+          "break_even_roas": null,
+          "target_roas": null
+        },
+        "warnings": [
+          "NON_POSITIVE_CONTRIBUTION"
+        ]
+      }
+    },
+    {
+      "id": "ROAS-04",
+      "name": "Negative contribution",
+      "tool": "calculate_break_even_roas",
+      "input": {
+        "currency": "USD",
+        "order_value": 80,
+        "product_cost": 70,
+        "fulfilment": 8,
+        "payment_pct": 3,
+        "other_variable_pct": 5,
+        "target_profit_pct": 10,
+        "ad_sales": 3000,
+        "ad_spend": 1000
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "contribution": -4.4,
+          "break_even_roas": null,
+          "target_roas": null
+        },
+        "warnings": [
+          "NON_POSITIVE_CONTRIBUTION"
+        ]
+      }
+    },
+    {
+      "id": "ROAS-05",
+      "name": "Zero ad spend",
+      "tool": "calculate_break_even_roas",
+      "input": {
+        "currency": "USD",
+        "order_value": 80,
+        "product_cost": 32,
+        "fulfilment": 8,
+        "payment_pct": 3,
+        "other_variable_pct": 5,
+        "target_profit_pct": 10,
+        "ad_sales": 3000,
+        "ad_spend": 0
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "actual_roas": null,
+          "profit_after_ads": 1260
+        },
+        "warnings": [
+          "ZERO_AD_SPEND"
+        ]
+      }
+    },
+    {
+      "id": "ROAS-06",
+      "name": "Zero order value",
+      "tool": "calculate_break_even_roas",
+      "input": {
+        "currency": "USD",
+        "order_value": 0,
+        "product_cost": 32,
+        "fulfilment": 8,
+        "payment_pct": 3,
+        "other_variable_pct": 5,
+        "target_profit_pct": 10,
+        "ad_sales": 3000,
+        "ad_spend": 1000
+      },
+      "expect": {
+        "ok": false,
+        "error": {
+          "code": "OUT_OF_RANGE"
+        }
+      }
+    },
+    {
+      "id": "ROAS-07",
+      "name": "Hand-off from Shopify profit keeps the fixed payment fee",
+      "tool": "calculate_break_even_roas",
+      "input": {
+        "currency": "USD",
+        "order_value": 80,
+        "product_cost": 28,
+        "fulfilment": 8,
+        "payment_pct": 2.9,
+        "other_variable_pct": 5,
+        "target_profit_pct": 10,
+        "ad_sales": 3000,
+        "ad_spend": 1000,
+        "fixed_payment_fee": 0.3,
+        "other_cost": 2
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "contribution": 35.38,
+          "break_even_roas": 2.261164499717354,
+          "target_roas": 2.921840759678598
+        }
+      }
+    },
+    {
+      "id": "CPM-01",
+      "name": "Site example: price of 1,000 impressions",
+      "tool": "calculate_ad_metrics",
+      "input": {
+        "currency": "USD",
+        "mode": "cpm",
+        "cost": 500,
+        "impressions": 100000
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "cpm": 5
+        }
+      }
+    },
+    {
+      "id": "CPM-02",
+      "name": "Cost from CPM and impressions",
+      "tool": "calculate_ad_metrics",
+      "input": {
+        "currency": "USD",
+        "mode": "cost",
+        "cpm": 5,
+        "impressions": 100000
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "cost": 500
+        }
+      }
+    },
+    {
+      "id": "CPM-03",
+      "name": "Impressions from cost and CPM",
+      "tool": "calculate_ad_metrics",
+      "input": {
+        "currency": "USD",
+        "mode": "impressions",
+        "cpm": 5,
+        "cost": 500
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "impressions": 100000
+        }
+      }
+    },
+    {
+      "id": "CPM-04",
+      "name": "Platforms A and B with the same goal",
+      "tool": "calculate_ad_metrics",
+      "input": {
+        "currency": "USD",
+        "mode": "compare",
+        "a": {
+          "cost": 500,
+          "impressions": 100000,
+          "clicks": 1000,
+          "conversions": 40
+        },
+        "b": {
+          "cost": 500,
+          "impressions": 40000,
+          "clicks": 800,
+          "conversions": 50
+        }
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "a": {
+            "cpm": 5,
+            "ctr_pct": 1,
+            "cpc": 0.5,
+            "cvr_pct": 4,
+            "cpa": 12.5
+          },
+          "b": {
+            "cpm": 12.5,
+            "ctr_pct": 2,
+            "cpc": 0.625,
+            "cvr_pct": 6.25,
+            "cpa": 10
+          },
+          "lower_cpa": "b"
+        }
+      }
+    },
+    {
+      "id": "CPM-05",
+      "name": "Platform A has no clicks and no conversions",
+      "tool": "calculate_ad_metrics",
+      "input": {
+        "currency": "USD",
+        "mode": "compare",
+        "a": {
+          "cost": 500,
+          "impressions": 100000,
+          "clicks": 0,
+          "conversions": 0
+        },
+        "b": {
+          "cost": 500,
+          "impressions": 40000,
+          "clicks": 800,
+          "conversions": 50
+        }
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "a": {
+            "ctr_pct": 0,
+            "cpc": null,
+            "cvr_pct": null,
+            "cpa": null
+          },
+          "lower_cpa": null
+        },
+        "warnings": [
+          "INSUFFICIENT_DATA"
+        ]
+      }
+    },
+    {
+      "id": "CPM-06",
+      "name": "CPM with no impressions",
+      "tool": "calculate_ad_metrics",
+      "input": {
+        "currency": "USD",
+        "mode": "cpm",
+        "cost": 500,
+        "impressions": 0
+      },
+      "expect": {
+        "ok": false,
+        "error": {
+          "code": "ZERO_DENOMINATOR"
+        }
+      }
+    },
+    {
+      "id": "CPM-07",
+      "name": "Zero CPM when solving for impressions",
+      "tool": "calculate_ad_metrics",
+      "input": {
+        "currency": "USD",
+        "mode": "impressions",
+        "cost": 500,
+        "cpm": 0
+      },
+      "expect": {
+        "ok": false,
+        "error": {
+          "code": "ZERO_DENOMINATOR"
+        }
+      }
+    },
+    {
+      "id": "SHOP-01",
+      "name": "Site example: Shopify store in US dollars",
+      "tool": "calculate_shopify_profit",
+      "input": {
+        "currency": "USD",
+        "order_value": 80,
+        "product_cost": 28,
+        "fulfilment": 8,
+        "ad_cost_per_order": 18,
+        "orders_per_month": 300,
+        "fixed_monthly": 150,
+        "payment_pct": 2.9,
+        "fixed_payment_fee": 0.3,
+        "refund_pct": 5,
+        "other_cost": 2
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "payment_fee": 2.62,
+          "contribution": 35.38,
+          "profit_per_order": 17.38,
+          "monthly_profit": 5064,
+          "orders_to_cover_fixed": 9,
+          "break_even_roas": 2.261164499717354,
+          "actual_roas": 4.444444444444445
+        }
+      }
+    },
+    {
+      "id": "SHOP-02",
+      "name": "Ads cost more than the contribution",
+      "tool": "calculate_shopify_profit",
+      "input": {
+        "currency": "USD",
+        "order_value": 80,
+        "product_cost": 28,
+        "fulfilment": 8,
+        "ad_cost_per_order": 40,
+        "orders_per_month": 300,
+        "fixed_monthly": 150,
+        "payment_pct": 2.9,
+        "fixed_payment_fee": 0.3,
+        "refund_pct": 5,
+        "other_cost": 2
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "profit_per_order": -4.62,
+          "monthly_profit": -1536,
+          "orders_to_cover_fixed": null
+        },
+        "warnings": [
+          "NO_FIXED_COST_COVER"
+        ]
+      }
+    },
+    {
+      "id": "SHOP-03",
+      "name": "No advertising",
+      "tool": "calculate_shopify_profit",
+      "input": {
+        "currency": "USD",
+        "order_value": 80,
+        "product_cost": 28,
+        "fulfilment": 8,
+        "ad_cost_per_order": 0,
+        "orders_per_month": 300,
+        "fixed_monthly": 150,
+        "payment_pct": 2.9,
+        "fixed_payment_fee": 0.3,
+        "refund_pct": 5,
+        "other_cost": 2
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "actual_roas": null,
+          "profit_per_order": 35.38,
+          "monthly_profit": 10464
+        },
+        "warnings": [
+          "ZERO_AD_SPEND"
+        ]
+      }
+    },
+    {
+      "id": "SHOP-04",
+      "name": "Zero orders, fixed costs remain",
+      "tool": "calculate_shopify_profit",
+      "input": {
+        "currency": "USD",
+        "order_value": 80,
+        "product_cost": 28,
+        "fulfilment": 8,
+        "ad_cost_per_order": 18,
+        "orders_per_month": 0,
+        "fixed_monthly": 150,
+        "payment_pct": 2.9,
+        "fixed_payment_fee": 0.3,
+        "refund_pct": 5,
+        "other_cost": 2
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "monthly_profit": -150
+        }
+      }
+    },
+    {
+      "id": "SHOP-05",
+      "name": "Zero fixed costs",
+      "tool": "calculate_shopify_profit",
+      "input": {
+        "currency": "USD",
+        "order_value": 80,
+        "product_cost": 28,
+        "fulfilment": 8,
+        "ad_cost_per_order": 18,
+        "orders_per_month": 300,
+        "fixed_monthly": 0,
+        "payment_pct": 2.9,
+        "fixed_payment_fee": 0.3,
+        "refund_pct": 5,
+        "other_cost": 2
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "monthly_profit": 5214,
+          "orders_to_cover_fixed": 0
+        }
+      }
+    },
+    {
+      "id": "SHOP-06",
+      "name": "Fractional number of orders",
+      "tool": "calculate_shopify_profit",
+      "input": {
+        "currency": "USD",
+        "order_value": 80,
+        "product_cost": 28,
+        "fulfilment": 8,
+        "ad_cost_per_order": 18,
+        "orders_per_month": 2.5,
+        "fixed_monthly": 150,
+        "payment_pct": 2.9,
+        "fixed_payment_fee": 0.3,
+        "refund_pct": 5,
+        "other_cost": 2
+      },
+      "expect": {
+        "ok": false,
+        "error": {
+          "code": "INVALID_COUNT"
+        }
+      }
+    },
+    {
+      "id": "AB-01",
+      "name": "Site example: plan for 3% to 3.6%",
+      "tool": "calculate_ab_test",
+      "input": {
+        "confidence_pct": 95,
+        "mode": "plan",
+        "baseline_pct": 3,
+        "relative_mde_pct": 20,
+        "power_pct": 80,
+        "visitors_per_day": 1000
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "expected_pct": 3.6,
+          "n_per_arm": 13914,
+          "n_total": 27828,
+          "days": 28
+        }
+      }
+    },
+    {
+      "id": "AB-02",
+      "name": "Site example: two independent versions",
+      "tool": "calculate_ab_test",
+      "input": {
+        "confidence_pct": 95,
+        "mode": "evaluate",
+        "n_a": 14000,
+        "x_a": 420,
+        "n_b": 14000,
+        "x_b": 504
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "a_pct": 3,
+          "b_pct": 3.6,
+          "delta_pp": 0.6,
+          "relative_lift_pct": 20,
+          "p_value": 0.004951785664237415,
+          "ci_low_pp": 0.18158424,
+          "ci_high_pp": 1.01841576,
+          "decision": "b"
+        }
+      }
+    },
+    {
+      "id": "AB-03",
+      "name": "Equal groups with the same result",
+      "tool": "calculate_ab_test",
+      "input": {
+        "confidence_pct": 95,
+        "mode": "evaluate",
+        "n_a": 10000,
+        "x_a": 500,
+        "n_b": 10000,
+        "x_b": 500
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "delta_pp": 0,
+          "p_value": 1,
+          "decision": "inconclusive"
+        }
+      }
+    },
+    {
+      "id": "AB-04",
+      "name": "Groups swapped",
+      "tool": "calculate_ab_test",
+      "input": {
+        "confidence_pct": 95,
+        "mode": "evaluate",
+        "n_b": 14000,
+        "x_b": 420,
+        "n_a": 14000,
+        "x_a": 504
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "delta_pp": -0.6,
+          "p_value": 0.004951785664237415,
+          "decision": "a"
+        }
+      }
+    },
+    {
+      "id": "AB-05",
+      "name": "Small sample",
+      "tool": "calculate_ab_test",
+      "input": {
+        "confidence_pct": 95,
+        "mode": "evaluate",
+        "n_a": 20,
+        "x_a": 1,
+        "n_b": 20,
+        "x_b": 3
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "p_value": null,
+          "decision": "insufficient_data"
+        },
+        "warnings": [
+          "SMALL_SAMPLE"
+        ]
+      }
+    },
+    {
+      "id": "AB-06",
+      "name": "More conversions than visitors",
+      "tool": "calculate_ab_test",
+      "input": {
+        "confidence_pct": 95,
+        "mode": "evaluate",
+        "n_a": 100,
+        "x_a": 101,
+        "n_b": 100,
+        "x_b": 20
+      },
+      "expect": {
+        "ok": false,
+        "error": {
+          "code": "INVALID_COUNT"
+        }
+      }
+    },
+    {
+      "id": "AB-07",
+      "name": "Zero expected lift",
+      "tool": "calculate_ab_test",
+      "input": {
+        "confidence_pct": 95,
+        "mode": "plan",
+        "baseline_pct": 3,
+        "relative_mde_pct": 0,
+        "power_pct": 80,
+        "visitors_per_day": 1000
+      },
+      "expect": {
+        "ok": false,
+        "error": {
+          "code": "OUT_OF_RANGE"
+        }
+      }
+    },
+    {
+      "id": "AB-08",
+      "name": "Expected rate above 100 percent",
+      "tool": "calculate_ab_test",
+      "input": {
+        "confidence_pct": 95,
+        "mode": "plan",
+        "baseline_pct": 80,
+        "relative_mde_pct": 30,
+        "power_pct": 80,
+        "visitors_per_day": 1000
+      },
+      "expect": {
+        "ok": false,
+        "error": {
+          "code": "OUT_OF_RANGE"
+        }
+      }
+    }
+  ]
+}

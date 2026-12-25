@@ -1,0 +1,25 @@
+{
+  "name": "@pirogov/marketing-calculators-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for seven marketing calculators: Google Ads budget, CAC, LTV, break-even ROAS, CPM/CPC/CTR, Shopify profit and A/B tests. Stdio and Streamable HTTP.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Stanislav Pirogov (https://staspirogov.pro/about/)",
+  "homepage": "https://staspirogov.pro/tools/",
+  "bin": { "marketing-calculators-mcp": "./src/stdio.js" },
+  "main": "./src/server.js",
+  "exports": { ".": "./src/server.js", "./http": "./src/http.js" },
+  "files": ["src", "README.md", "LICENSE"],
+  "engines": { "node": ">=20" },
+  "keywords": ["mcp", "model-context-protocol", "marketing-calculators", "roas", "customer-acquisition-cost", "google-ads", "ecommerce", "ab-testing"],
+  "scripts": {
+    "start": "node src/http.js",
+    "start:stdio": "node src/stdio.js",
+    "test": "node --test test/*.test.js",
+    "lint": "node --check src/server.js && node --check src/stdio.js && node --check src/http.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "@pirogov/marketing-calculators": "file:../core"
+  }
+}

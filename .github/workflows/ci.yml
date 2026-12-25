@@ -1,0 +1,98 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Build and test (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['22', '24']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Repository hygiene (secrets, private paths, stray files)
+        run: node scripts/check-public.mjs
+      - name: Relative links
+        run: node scripts/check-links.mjs
+
+      - name: Core, clean install from the lock file
+        working-directory: packages/core
+        run: npm ci --ignore-scripts
+      - name: Core, type check
+        working-directory: packages/core
+        run: npm run typecheck
+      - name: Core, build
+        working-directory: packages/core
+        run: npm run build
+      - name: Schemas in the repository match the build
+        run: diff schemas/schemas.json packages/core/dist/schemas.json
+      - name: Core, tests
+        working-directory: packages/core
+        run: npm test
+      - name: Acceptance cases against the built package
+        run: |
+          node tools/run-acceptance.mjs ../packages/core/dist/index.js "$RUNNER_TEMP/actual.json"
+          node acceptance/compare.mjs "$RUNNER_TEMP/actual.json"
+      - name: Package check (pack, install in an empty folder, run the seven examples)
+        run: node scripts/verify-pack.mjs
+
+      - name: MCP server, clean install from the lock file
+        working-directory: packages/mcp
+        run: npm ci --ignore-scripts
+      - name: MCP server, syntax check
+        working-directory: packages/mcp
+        run: npm run lint
+      - name: MCP server, tests
+        working-directory: packages/mcp
+        run: npm test
+
+  node20:
+    name: Built package on Node 20
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Build with the development Node version
+        working-directory: packages/core
+        run: npm ci --ignore-scripts && npm run build
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Acceptance cases on Node 20
+        run: |
+          node tools/run-acceptance.mjs ../packages/core/dist/index.js "$RUNNER_TEMP/actual.json"
+          node acceptance/compare.mjs "$RUNNER_TEMP/actual.json"
+      - name: Package check on Node 20
+        run: node scripts/verify-pack.mjs
+      - name: MCP server tests on Node 20
+        working-directory: packages/mcp
+        run: npm ci --ignore-scripts && npm test
+
+  external-links:
+    name: External links (informational)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node scripts/check-links.mjs --external

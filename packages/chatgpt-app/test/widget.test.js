@@ -24,6 +24,13 @@ before(async () => {
 });
 after(async () => { await browser?.close(); await harness?.stop(); });
 
+// Opens a collapsed section from the keyboard: the card grows when a section opens, so a second mouse click can land on the old position.
+async function expand(card, title) {
+  const section = card.locator('details', { has: card.locator('summary', { hasText: title }) });
+  await section.locator('summary').press('Enter');
+  await section.and(card.locator('details[open]')).waitFor({ timeout: 8000 });
+}
+
 async function open(name, { query = '', width = 800, height = 900, wait = '#card' } = {}) {
   const context = await browser.newContext({ viewport: { width, height } });
   const requests = [];
@@ -89,11 +96,11 @@ test('the card shows the numbers the tool returned, with units, inputs, assumpti
   assert.equal(await metric(w.card, 'Profit per order after ads').innerText().then((t) => t.split('\n')[0]), '$17.38');
   assert.equal(await metric(w.card, 'Monthly profit').innerText().then((t) => t.split('\n')[0]), '$5,064.00');
   assert.equal(await metric(w.card, 'Break-even ROAS').innerText().then((t) => t.split('\n')[0]), '2.26×');
-  await w.card.locator('summary', { hasText: 'Inputs and assumptions' }).click();
+  await expand(w.card, 'Inputs and assumptions');
   const inputs = await w.card.locator('details').first().innerText();
   assert.match(inputs, /Order value\s+\$80\.00/i); assert.match(inputs, /2\.9%/); assert.match(inputs, /All money values are in USD/);
   for (const a of r.assumptions) assert.ok(inputs.includes(a), a);
-  await w.card.locator('summary', { hasText: 'Formula and all numbers' }).click();
+  await expand(w.card, 'Formula and all numbers');
   const formula = await w.card.locator('details').nth(1).innerText();
   assert.ok(formula.includes(String(r.metrics.break_even_roas)), 'unrounded value is listed');
   assert.match(formula, /Formula version 1\.0\.0/);
@@ -145,7 +152,7 @@ test('edit, duplicate, compare and reset: every number comes from a new tool cal
   assert.match(await cmp.locator('table').first().innerText(), /Conversion rate\s+5%\s+10%/);
   assert.match(await cmp.innerText(), /Percent change is relative to scenario A; when A is 0 it is not defined/);
 
-  await w.card.locator('summary', { hasText: 'Text report' }).click();
+  await expand(w.card, 'Text report');
   const report = await w.card.locator('textarea').inputValue();
   assert.match(report, /Scenario A[\s\S]*Scenario B[\s\S]*Change, B minus A:[\s\S]*Monthly ad spend: -2500 \(-50%\)[\s\S]*staspirogov\.pro\/tools\//);
 

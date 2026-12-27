@@ -1,6 +1,6 @@
 {
   "name": "@staspirogov/marketing-calculators-chatgpt-app",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "ChatGPT app for seven marketing calculators: the MCP tools of @staspirogov/marketing-calculators-mcp plus an interactive card (MCP Apps UI resource).",
   "type": "module",

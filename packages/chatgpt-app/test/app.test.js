@@ -70,6 +70,7 @@ for (const [label, get] of [['HTTP', () => viaHttp], ['stdio', () => viaStdio]])
       // Data tools carry no template: only the render tool opens the card.
       assert.equal(t._meta.ui, undefined); assert.equal(t._meta['openai/outputTemplate'], undefined);
     }
+    assert.ok(Buffer.byteLength(JSON.stringify(tools)) <= 23_500, `tools/list is ${Buffer.byteLength(JSON.stringify(tools))} bytes`);
     const show = tools.at(-1);
     assert.equal(show._meta.ui.resourceUri, WIDGET_URI);
     assert.equal(show._meta['openai/outputTemplate'], WIDGET_URI);

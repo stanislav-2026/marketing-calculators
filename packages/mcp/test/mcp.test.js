@@ -13,6 +13,7 @@ import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/
 import { LATEST_PROTOCOL_VERSION } from '@modelcontextprotocol/sdk/types.js';
 import { calculate, inputSchema, toolNames, tools, FORMULA_VERSION } from '@staspirogov/marketing-calculators';
 import { startHttpServer } from '../src/http.js';
+import { SERVER_VERSION } from '../src/server.js';
 
 const here = (path) => fileURLToPath(new URL(path, import.meta.url));
 const { cases } = JSON.parse(readFileSync(here('../../../acceptance/cases.json'), 'utf8'));
@@ -29,6 +30,14 @@ function raw(port, { method = 'POST', path = '/mcp', headers = {}, body } = {}) 
     req.on('error', reject);
     req.end(body);
   });
+}
+/** The published schema may shorten descriptions and drop the technical 1e12 limit; every other keyword must equal the core. */
+function assertSameConstraints(actual, core, path) {
+  const strip = ({ description, properties, maximum, ...rest }) => ({ ...rest, ...(maximum < 1e12 ? { maximum } : {}) });
+  assert.deepEqual(strip(actual), strip(JSON.parse(JSON.stringify(core))), path);
+  assert.equal(Boolean(actual.description), Boolean(core.description), `${path} description`);
+  assert.deepEqual(Object.keys(actual.properties ?? {}), Object.keys(core.properties ?? {}), path);
+  for (const [k, v] of Object.entries(core.properties ?? {})) assertSameConstraints(actual.properties[k], v, `${path}.${k}`);
 }
 const rpc = (id, method, params) => JSON.stringify({ jsonrpc: '2.0', id, method, params });
 const call = (id, name, args) => rpc(id, 'tools/call', { name, arguments: args });
@@ -60,14 +69,22 @@ test('both transports negotiate the protocol and list exactly seven tools with s
     assert.deepEqual(listed.map((t) => t.name), NAMES, label);
     for (const t of listed) {
       const core = tools.find((x) => x.name === t.name);
-      assert.deepEqual(t.inputSchema, JSON.parse(JSON.stringify(inputSchema(t.name, true))), `${label} ${t.name} input schema`);
+      assertSameConstraints(t.inputSchema, inputSchema(t.name, true), `${label} ${t.name}`);
       assert.equal(t.inputSchema.type, 'object');
-      assert.deepEqual(t.annotations, { title: core.title, readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false });
+      assert.deepEqual(t.annotations, { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false });
+      assert.equal(t.title, core.title);
       assert.equal(t.outputSchema.type, 'object');
-      assert.ok(t.description.startsWith(core.summary) && t.description.includes('0 to 100 scale') && t.description.includes('Limits:') && t.description.endsWith(core.url), `${label} ${t.name} description`);
+      assert.ok(t.description.startsWith(core.summary) && t.description.includes('0 to 100 scale') && t.description.includes('Limits:'), `${label} ${t.name} description`);
       assert.ok(!/[^\x20-\x7E]/.test(t.description), `${label} ${t.name} description is plain ASCII English`);
     }
     for (const name of ['calculate_ad_metrics', 'calculate_ab_test']) assert.ok(listed.find((t) => t.name === name).description.includes('exactly one of'), `${name} says modes are exclusive`);
+  }
+});
+
+test('tools/list stays small: clients load it into the model context on every conversation', async () => {
+  for (const [label, client] of transports()) {
+    const bytes = Buffer.byteLength(JSON.stringify((await client.listTools()).tools));
+    assert.ok(bytes <= 20_500, `${label} tools/list is ${bytes} bytes`);
   }
 });
 
@@ -155,7 +172,7 @@ test('repeated and parallel calls return the same numbers and share no state', a
 test('HTTP: /healthz answers without secrets', async () => {
   const r = await raw(http.port, { method: 'GET', path: '/healthz' });
   assert.equal(r.status, 200);
-  assert.deepEqual(r.json, { status: 'ok', name: 'marketing-calculators', version: '1.0.0', formula_version: FORMULA_VERSION, tools: 7 });
+  assert.deepEqual(r.json, { status: 'ok', name: 'marketing-calculators', version: SERVER_VERSION, formula_version: FORMULA_VERSION, tools: 7 });
   assert.equal(r.headers['cache-control'], 'no-store');
   assert.equal((await raw(http.port, { method: 'POST', path: '/healthz', body: '{}' })).status, 405);
 });

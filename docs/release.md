@@ -2,7 +2,7 @@
 
 Nothing in this repository publishes by itself. CI builds and tests only and holds no publishing credentials. A release is a manual, deliberate sequence.
 
-## Before the first public release
+## Package names and packing
 
 - Confirm the npm scope and package names (`@staspirogov/marketing-calculators`, `@staspirogov/marketing-calculators-mcp`) and that the publishing account owns the scope.
 - Confirm the license (MIT in this repository).
@@ -39,20 +39,12 @@ Nothing in this repository publishes by itself. CI builds and tests only and hol
 A published npm version cannot be replaced, and unpublishing is restricted. Plan for a corrective release instead.
 
 - **Wrong numbers or a broken package.** Mark the bad version: `npm deprecate @staspirogov/marketing-calculators@1.0.1 "Wrong result in <function>, use 1.0.2"`. Publish a fixed version with a higher number. If the fix is not ready, re-publish the last good code under a new version number.
-- **Last known good version.** Keep it written down with its tag and commit. Once the package is on npm, consumers can pin it exactly: `npm install @staspirogov/marketing-calculators@1.0.0`; until then they pin the git tag.
+- **Last known good version.** Keep it written down with its tag and commit. Consumers can pin it exactly: `npm install @staspirogov/marketing-calculators@1.0.0`.
 - **Repository.** Revert the commit on `main` with `git revert`; do not rewrite public history. Tags that were pushed stay as they are.
 - **Leaked secret.** Rotate it at the provider first. Removing it from history does not make it safe again.
 
-## Draft release note for 1.0.0
+## Released versions
 
-> **Marketing Calculators 1.0.0**
->
-> First public version: seven marketing calculators as pure functions, with the same formulas as the web calculators at https://staspirogov.pro/tools/.
->
-> - Google Ads budget, customer acquisition cost, customer lifetime value, break-even ROAS, CPM/CPC/CTR, Shopify profit, A/B test
-> - One call, `calculate(tool, input)`, and one result format with units, warnings and assumptions
-> - Input validation with stable error codes; JSON Schema for every input
-> - No runtime dependencies, no network access, no telemetry
-> - An MCP server that exposes the same seven calculators to MCP clients over stdio and Streamable HTTP
->
-> Formula version 1.0.0. Results are unrounded; see docs/formulas.md for the formulas and docs/limits.md for what the calculators do not cover.
+| Version | Tag | npm |
+|---|---|---|
+| 1.0.0 | `v1.0.0` | `@staspirogov/marketing-calculators@1.0.0`, `@staspirogov/marketing-calculators-mcp@1.0.0` |

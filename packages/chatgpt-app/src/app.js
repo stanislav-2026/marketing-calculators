@@ -13,7 +13,7 @@ import { buildWidget, RESOURCE_MIME_TYPE } from './widget.js';
 
 export const APP_NAME = 'marketing-calculators-app';
 export const APP_TITLE = 'Pirogov Marketing Calculators';
-export const APP_VERSION = '1.0.0';
+export const APP_VERSION = '1.1.0';
 export const SHOW_TOOL = 'show_calculator';
 /** The product's own domain, declared on the UI resource as the docs require for submission. Not the sandbox origin. */
 export const DEFAULT_APP_DOMAIN = 'https://staspirogov.pro';
@@ -27,34 +27,30 @@ const byName = new Map(tools.map((t) => [t.name, t]));
 const ANNOTATIONS = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 
-const SCENARIO_SCHEMA = { type: 'object', required: ['input', 'result'], properties: {
-  input: { type: 'object', description: 'Arguments the calculator was run with.' },
-  result: { type: 'object', description: 'The same object the calculator tool returns: metrics, units, warnings and assumptions, or an error.' } } };
+const SCENARIO_SCHEMA = { type: 'object', properties: { input: { type: 'object' }, result: { type: 'object' } } };
 
 const SHOW_TOOL_DEFINITION = {
   name: SHOW_TOOL,
   title: 'Show calculator card',
-  description: 'Shows one calculation as an interactive card where the user can change inputs, duplicate the scenario and compare scenario A with scenario B. '
-    + 'Use it after a calculate_* tool when the user wants to adjust numbers, compare two scenarios or continue to the next calculator, or asks to see the calculator. '
-    + 'Pass the calculator name and the same arguments you gave that calculator; the server recalculates from them, so the card always shows the calculator\'s own numbers. '
-    + 'Optional compare_input holds scenario B for the same calculator. Optional carried_from names the calculator whose numbers were carried into this one. '
-    + 'It only computes and displays: nothing is stored, and it cannot read or change ad accounts, stores or campaigns. '
-    + 'Invalid input returns the same error as the calculator tool. The text result repeats every number for clients that do not show the card.',
+  description: 'Shows one calculation as an interactive card where the user can change inputs and compare scenario A with scenario B. '
+    + 'Use it after a calculate_* tool when the user wants to adjust numbers, compare two scenarios, continue to the next calculator or see the calculator. '
+    + 'Pass the calculator name and the same arguments you gave that calculator; the server recalculates from them. '
+    + 'It only computes and displays: nothing is stored, and it cannot read or change ad accounts, stores or campaigns.',
   inputSchema: { type: 'object', additionalProperties: false, required: ['calculator', 'input'], properties: {
-    calculator: { enum: toolNames, description: 'Which calculator to show.' },
-    input: { type: 'object', description: 'Arguments exactly as for that calculator tool (see its input schema).' },
-    compare_input: { type: 'object', description: 'Optional scenario B: arguments for the same calculator to compare with input.' },
-    carried_from: { enum: toolNames, description: 'Optional: the calculator whose numbers were carried into this one, so the card can say what was carried over and what was left out.' },
+    calculator: { enum: toolNames },
+    input: { type: 'object', description: 'Arguments exactly as for that calculator tool.' },
+    compare_input: { type: 'object', description: 'Scenario B: arguments for the same calculator.' },
+    carried_from: { enum: toolNames, description: 'The calculator whose numbers were carried into this one.' },
   } },
   outputSchema: { type: 'object', required: ['view', 'calculator', 'scenario_a'], properties: {
     view: { const: 'calculator' },
-    calculator: { enum: toolNames },
+    calculator: { type: 'string' },
     scenario_a: SCENARIO_SCHEMA,
     scenario_b: SCENARIO_SCHEMA,
-    comparison: { type: 'object', description: 'Changed inputs and, for each metric, both values with the absolute and relative difference. rel_pct is null when the base is 0.' },
-    carried_from: { type: 'object', properties: { calculator: { type: 'string' }, note: { type: 'string' } } },
+    comparison: { type: 'object' },
+    carried_from: { type: 'object' },
   } },
-  annotations: { title: 'Show calculator card', ...ANNOTATIONS },
+  annotations: ANNOTATIONS,
 };
 
 /** Tool list: the seven calculators exactly as the MCP package describes them, plus the card tool. */

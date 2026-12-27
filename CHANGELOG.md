@@ -2,6 +2,12 @@
 
 This project follows [Semantic Versioning](https://semver.org/). `FORMULA_VERSION` changes whenever any calculator returns a different result for the same input; such a change is listed here with an example of the result before and after.
 
+## MCP server 1.1.0
+
+- `tools/list` is 36% smaller (31 KB before, 20 KB now), so the calculators take less of the assistant's context: shorter descriptions, input schemas without repeated unit reminders, and a compact result schema. Tool names, arguments, limits and results are unchanged.
+- The CPM tool description now says to use it for simple questions too.
+- The library `@staspirogov/marketing-calculators` stays at 1.0.0, formula version 1.0.0.
+
 ## 1.0.0
 
 First public version.

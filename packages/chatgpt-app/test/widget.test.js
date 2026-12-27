@@ -31,6 +31,9 @@ async function expand(card, title) {
   await section.and(card.locator('details[open]')).waitFor({ timeout: 8000 });
 }
 
+// Same reason for buttons in panels that change the card height: the key goes to the button wherever it has moved.
+const press = (button) => button.press('Enter');
+
 async function open(name, { query = '', width = 800, height = 900, wait = '#card' } = {}) {
   const context = await browser.newContext({ viewport: { width, height } });
   const requests = [];
@@ -185,7 +188,7 @@ test('an input error in the editor marks the field and keeps the last good resul
 
 test('flow 1 in the card: Shopify profit to target ROAS gives 2.26× and 2.92× at a 10% target', async () => {
   const w = await open('shopify-profit');
-  await w.card.getByRole('button', { name: 'Calculate my target ROAS' }).click();
+  await press(w.card.getByRole('button', { name: 'Calculate my target ROAS' }));
   const panel = w.card.locator('#flow');
   const text = await panel.innerText();
   assert.match(text, /Next: ROAS & Break-Even ROAS Calculator/);
@@ -198,7 +201,7 @@ test('flow 1 in the card: Shopify profit to target ROAS gives 2.26× and 2.92× 
   assert.equal(await field(panel, 'ad_spend').inputValue(), ''); assert.equal(await field(panel, 'ad_sales').inputValue(), '');
   assert.equal(await panel.locator('.field', { hasText: 'carried over' }).count(), 8);
   await field(panel, 'target_profit_pct').fill('10');
-  await panel.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await press(panel.getByRole('button', { name: 'Calculate', exact: true }));
   await w.card.locator('h1', { hasText: 'ROAS' }).waitFor();
   assert.equal((await metric(w.card, 'Break-even ROAS').first().innerText()).split('\n')[0], '2.26×');
   assert.equal((await metric(w.card, 'Target ROAS').innerText()).split('\n')[0], '2.92×');
@@ -206,31 +209,32 @@ test('flow 1 in the card: Shopify profit to target ROAS gives 2.26× and 2.92× 
   const sent = (await w.log()).filter((e) => e.method === 'tools/call');
   assert.deepEqual(sent.map((e) => e.params.name), ['calculate_break_even_roas']);
   assert.deepEqual(sent[0].params.arguments, { currency: 'USD', order_value: 80, product_cost: 28, fulfilment: 8, payment_pct: 2.9, fixed_payment_fee: 0.3, other_variable_pct: 5, other_cost: 2, target_profit_pct: 10 });
-  await w.card.getByRole('button', { name: 'Back to Shopify Profit Calculator' }).click();
+  await press(w.card.getByRole('button', { name: 'Back to Shopify Profit Calculator' }));
   await w.card.locator('h1', { hasText: 'Shopify' }).waitFor();
   await w.close();
 });
 
 test('flow 2 in the card: LTV to CAC to budget shows the period, the click limit and asks for the click price', async () => {
   const w = await open('ltv');
-  await w.card.getByRole('button', { name: 'Check my CAC limit' }).click();
+  await press(w.card.getByRole('button', { name: 'Check my CAC limit' }));
   let panel = w.card.locator('#flow');
   assert.match(await panel.innerText(), /Period: this step counts the first 12 months only/);
   assert.equal(await field(panel, 'orders_12m').inputValue(), '4'); assert.equal(await field(panel, 'gross_margin_pct').inputValue(), '45');
-  await panel.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await press(panel.getByRole('button', { name: 'Calculate', exact: true }));
   await w.card.locator('h1', { hasText: 'Customer Acquisition Cost' }).waitFor();
 
-  await w.card.getByRole('button', { name: 'Plan my Google Ads budget' }).click();
+  await press(w.card.getByRole('button', { name: 'Plan my Google Ads budget' }));
   assert.match(await w.card.locator('#flow .note.warn').innerText(), /Add the number of customers, the close rate and the conversion rate/);
   assert.equal(await w.card.locator('#flow .form').count(), 0);
-  await w.card.locator('#flow').getByRole('button', { name: 'Cancel' }).click();
-  await w.card.getByRole('button', { name: 'Edit numbers and compare' }).click();
+  await press(w.card.locator('#flow').getByRole('button', { name: 'Cancel' }));
+  await press(w.card.getByRole('button', { name: 'Edit numbers and compare' }));
   for (const [name, value] of Object.entries({ customers: '20', close_rate_pct: '20', conversion_rate_pct: '3' })) await field(w.card.locator('#a-form'), name).fill(value);
-  await w.card.locator('#a-form').getByRole('button', { name: 'Recalculate' }).click();
+  await press(w.card.locator('#a-form').getByRole('button', { name: 'Recalculate' }));
   await w.page.waitForFunction(() => window.__host.log.filter((e) => e.method === 'tools/call').length === 2);
-  await w.card.locator('.workspace').getByRole('button', { name: 'Close editor' }).click();
+  await w.card.locator('#a-form button.primary:enabled').waitFor(); // the answer has arrived and the card is redrawn
+  await press(w.card.locator('.workspace').getByRole('button', { name: 'Close editor' }));
 
-  await w.card.getByRole('button', { name: 'Plan my Google Ads budget' }).click();
+  await press(w.card.getByRole('button', { name: 'Plan my Google Ads budget' }));
   panel = w.card.locator('#flow');
   await panel.locator('.form').waitFor();
   const text = await panel.innerText();
@@ -238,11 +242,11 @@ test('flow 2 in the card: LTV to CAC to budget shows the period, the click limit
   assert.match(text, /Limit from the CAC step: \$[\d.,]+ per click\. It is the most you can pay, not a forecast\./);
   assert.equal(await field(panel, 'cpc').inputValue(), '', 'the click price is left for the user');
   assert.equal(await panel.locator('.field', { hasText: 'Cost per click' }).locator('.tag').innerText(), 'enter this');
-  await panel.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await press(panel.getByRole('button', { name: 'Calculate', exact: true }));
   await panel.locator('[role="alert"]').waitFor();
   assert.equal(await field(w.card.locator('#flow'), 'cpc').getAttribute('aria-invalid'), 'true');
   await field(w.card.locator('#flow'), 'cpc').fill('1.5');
-  await w.card.locator('#flow').getByRole('button', { name: 'Calculate', exact: true }).click();
+  await press(w.card.locator('#flow').getByRole('button', { name: 'Calculate', exact: true }));
   await w.card.locator('h1', { hasText: 'Budget' }).waitFor();
   const note = await w.card.locator('#card .note.info').innerText();
   assert.match(note, /Carried over from Customer Acquisition Cost Calculator/); assert.match(note, /Limit from the CAC step: \$[\d.,]+ per click/);
@@ -255,7 +259,7 @@ test('flow 2 in the card: LTV to CAC to budget shows the period, the click limit
 test('flow 3 in the card: no A/B test until the randomized split is confirmed', async () => {
   const flow = FLOWS.find((f) => f.to === 'calculate_ab_test');
   const w = await open('ad-metrics-compare');
-  await w.card.getByRole('button', { name: 'Test this difference' }).click();
+  await press(w.card.getByRole('button', { name: 'Test this difference' }));
   const panel = w.card.locator('#flow');
   assert.equal(await panel.locator('.note.warn').innerText(), flow.refusal);
   assert.equal(await panel.locator('.form').count(), 0);
@@ -268,7 +272,7 @@ test('flow 3 in the card: no A/B test until the randomized split is confirmed', 
   await w.page.waitForFunction(() => true);
   assert.equal(await field(w.card.locator('#flow'), 'n_a').inputValue(), '1000'); assert.equal(await field(w.card.locator('#flow'), 'x_b').inputValue(), '50');
   assert.equal((await w.log()).filter((e) => e.method === 'tools/call').length, 0);
-  await w.card.locator('#flow').getByRole('button', { name: 'Calculate', exact: true }).click();
+  await press(w.card.locator('#flow').getByRole('button', { name: 'Calculate', exact: true }));
   await w.card.locator('h1', { hasText: 'A/B' }).waitFor();
   const call = (await w.log()).find((e) => e.method === 'tools/call');
   assert.deepEqual(call.params, { name: 'calculate_ab_test', arguments: { mode: 'evaluate', n_a: 1000, x_a: 40, n_b: 800, x_b: 50 } });

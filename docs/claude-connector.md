@@ -67,7 +67,7 @@ Address: `https://mcp.staspirogov.pro/mcp`. The server offers the seven calculat
 
 ### Claude (claude.ai, Claude Desktop, mobile) on an individual plan
 
-1. Open the connectors page: <https://claude.ai/customize/connectors>.
+1. Open the connectors page: `claude.ai/customize/connectors`.
 2. Click "+ Add", then "Add custom connector".
 3. Enter the server URL with its path: `https://mcp.staspirogov.pro/mcp`. Click "Continue".
 4. Check the name.

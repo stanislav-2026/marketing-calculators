@@ -1,8 +1,8 @@
 {
-  "name": "@pirogov/marketing-calculators-chatgpt-app",
+  "name": "@staspirogov/marketing-calculators-chatgpt-app",
   "version": "1.0.0",
   "private": true,
-  "description": "ChatGPT app for seven marketing calculators: the MCP tools of @pirogov/marketing-calculators-mcp plus an interactive card (MCP Apps UI resource).",
+  "description": "ChatGPT app for seven marketing calculators: the MCP tools of @staspirogov/marketing-calculators-mcp plus an interactive card (MCP Apps UI resource).",
   "type": "module",
   "license": "MIT",
   "author": "Stanislav Pirogov (https://staspirogov.pro/about/)",
@@ -25,8 +25,8 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.3",
-    "@pirogov/marketing-calculators": "file:../core",
-    "@pirogov/marketing-calculators-mcp": "file:../mcp"
+    "@staspirogov/marketing-calculators": "file:../core",
+    "@staspirogov/marketing-calculators-mcp": "file:../mcp"
   },
   "devDependencies": {
     "ajv": "8.20.0",

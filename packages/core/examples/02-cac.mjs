@@ -1,5 +1,5 @@
 // What is the most this business can pay in ads for a customer, a lead and a click?
-import { calculateCac } from '@pirogov/marketing-calculators';
+import { calculateCac } from '@staspirogov/marketing-calculators';
 
 const result = calculateCac({
   currency: 'USD',

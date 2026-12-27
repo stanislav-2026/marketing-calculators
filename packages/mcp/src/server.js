@@ -2,7 +2,7 @@
 // Seven read-only tools. Every number comes from the core package; this file holds no formulas.
 import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import { CallToolRequestSchema, ErrorCode, ListToolsRequestSchema, McpError } from '@modelcontextprotocol/sdk/types.js';
-import { calculate, tools, inputSchema, outputSchema, FORMULA_VERSION } from '@pirogov/marketing-calculators';
+import { calculate, tools, inputSchema, outputSchema, FORMULA_VERSION } from '@staspirogov/marketing-calculators';
 
 export const SERVER_NAME = 'marketing-calculators';
 export const SERVER_VERSION = '1.0.0';

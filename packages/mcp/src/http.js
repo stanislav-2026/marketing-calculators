@@ -5,7 +5,7 @@ import { createServer as createHttpServer } from 'node:http';
 import { realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
-import { FORMULA_VERSION, toolNames } from '@pirogov/marketing-calculators';
+import { FORMULA_VERSION, toolNames } from '@staspirogov/marketing-calculators';
 import { createServer, SERVER_NAME, SERVER_VERSION } from './server.js';
 
 const LOOPBACK = new Set(['127.0.0.1', '::1', 'localhost']);

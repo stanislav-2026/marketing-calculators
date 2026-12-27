@@ -5,8 +5,8 @@ import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import {
   CallToolRequestSchema, ErrorCode, ListResourcesRequestSchema, ListResourceTemplatesRequestSchema, ListToolsRequestSchema, McpError, ReadResourceRequestSchema,
 } from '@modelcontextprotocol/sdk/types.js';
-import { tools, toolNames, FORMULA_VERSION } from '@pirogov/marketing-calculators';
-import { callTool, listTools, resultText, CATALOG_URL } from '@pirogov/marketing-calculators-mcp';
+import { tools, toolNames, FORMULA_VERSION } from '@staspirogov/marketing-calculators';
+import { callTool, listTools, resultText, CATALOG_URL } from '@staspirogov/marketing-calculators-mcp';
 import { compareScenarios } from './compare.js';
 import { findFlow } from './flows.js';
 import { buildWidget, RESOURCE_MIME_TYPE } from './widget.js';

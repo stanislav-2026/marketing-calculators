@@ -1,5 +1,5 @@
 // Size a test before it starts, then read a finished one.
-import { calculateAbTest } from '@pirogov/marketing-calculators';
+import { calculateAbTest } from '@staspirogov/marketing-calculators';
 
 const plan = calculateAbTest({ mode: 'plan', baseline_pct: 3, relative_mde_pct: 20, visitors_per_day: 1000 });
 console.log(plan.metrics);

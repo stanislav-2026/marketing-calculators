@@ -4,7 +4,7 @@ Nothing in this repository publishes by itself. CI builds and tests only and hol
 
 ## Before the first public release
 
-- Confirm the npm scope and package names (`@pirogov/marketing-calculators`, `@pirogov/marketing-calculators-mcp`) and that the publishing account owns the scope.
+- Confirm the npm scope and package names (`@staspirogov/marketing-calculators`, `@staspirogov/marketing-calculators-mcp`) and that the publishing account owns the scope.
 - Confirm the license (MIT in this repository).
 - `packages/mcp` depends on the core as `file:../core`, which works in a clone and must not be published. `node scripts/pack-mcp.mjs <directory>` builds a tarball with the exact core version instead. Publish that tarball, not the folder.
 
@@ -38,8 +38,8 @@ Nothing in this repository publishes by itself. CI builds and tests only and hol
 
 A published npm version cannot be replaced, and unpublishing is restricted. Plan for a corrective release instead.
 
-- **Wrong numbers or a broken package.** Mark the bad version: `npm deprecate @pirogov/marketing-calculators@1.0.1 "Wrong result in <function>, use 1.0.2"`. Publish a fixed version with a higher number. If the fix is not ready, re-publish the last good code under a new version number.
-- **Last known good version.** Keep it written down with its tag and commit. Once the package is on npm, consumers can pin it exactly: `npm install @pirogov/marketing-calculators@1.0.0`; until then they pin the git tag.
+- **Wrong numbers or a broken package.** Mark the bad version: `npm deprecate @staspirogov/marketing-calculators@1.0.1 "Wrong result in <function>, use 1.0.2"`. Publish a fixed version with a higher number. If the fix is not ready, re-publish the last good code under a new version number.
+- **Last known good version.** Keep it written down with its tag and commit. Once the package is on npm, consumers can pin it exactly: `npm install @staspirogov/marketing-calculators@1.0.0`; until then they pin the git tag.
 - **Repository.** Revert the commit on `main` with `git revert`; do not rewrite public history. Tags that were pushed stay as they are.
 - **Leaked secret.** Rotate it at the provider first. Removing it from history does not make it safe again.
 

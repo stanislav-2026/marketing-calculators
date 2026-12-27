@@ -1,7 +1,7 @@
 # Marketing Calculators MCP server
 
 An MCP server that exposes seven marketing calculators as tools. Every number comes from
-[`@pirogov/marketing-calculators`](../core), the same module that runs the web calculators at
+[`@staspirogov/marketing-calculators`](../core), the same module that runs the web calculators at
 <https://staspirogov.pro/tools/>, so a chat client gets the same result as the web page for the same input.
 
 The server only computes. It keeps no state, stores nothing, calls no other service and no language model, and does not accept URLs, files, API keys, email addresses or store names.

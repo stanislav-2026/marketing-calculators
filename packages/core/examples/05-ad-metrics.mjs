@@ -1,5 +1,5 @@
 // CPM of a campaign, then a comparison of two ad platforms.
-import { calculateAdMetrics } from '@pirogov/marketing-calculators';
+import { calculateAdMetrics } from '@staspirogov/marketing-calculators';
 
 const cpm = calculateAdMetrics({ currency: 'USD', mode: 'cpm', cost: 500, impressions: 100000 });
 console.log(cpm.metrics);

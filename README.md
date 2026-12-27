@@ -64,7 +64,7 @@ cd /path/to/your-project && npm install /path/to/marketing-calculators/packages/
 ```
 
 ```js
-import { calculateBreakEvenRoas } from '@pirogov/marketing-calculators';
+import { calculateBreakEvenRoas } from '@staspirogov/marketing-calculators';
 
 const result = calculateBreakEvenRoas({
   currency: 'USD',

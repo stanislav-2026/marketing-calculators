@@ -1,5 +1,5 @@
 // What is left per order and per month after product cost, fees, refunds, ads and fixed costs?
-import { calculateShopifyProfit } from '@pirogov/marketing-calculators';
+import { calculateShopifyProfit } from '@staspirogov/marketing-calculators';
 
 const result = calculateShopifyProfit({
   currency: 'USD',

@@ -1,5 +1,5 @@
 {
-  "name": "@pirogov/marketing-calculators",
+  "name": "@staspirogov/marketing-calculators",
   "version": "1.0.0",
   "description": "Seven marketing calculators as pure functions: Google Ads budget, CAC, LTV, break-even ROAS, CPM/CPC/CTR, Shopify profit and A/B tests.",
   "type": "module",

@@ -2,8 +2,8 @@
 // The formula lines below are a plain-English description for the "Formula" disclosure. They calculate nothing:
 // every number on screen comes from a tool call. FORMULA_TEXT_VERSION must equal the core FORMULA_VERSION
 // (a test checks it), so a change of formulas in the core forces a review of this text.
-import { tools, FORMULA_VERSION } from '@pirogov/marketing-calculators';
-import { CATALOG_URL } from '@pirogov/marketing-calculators-mcp';
+import { tools, FORMULA_VERSION } from '@staspirogov/marketing-calculators';
+import { CATALOG_URL } from '@staspirogov/marketing-calculators-mcp';
 import { FLOWS } from './flows.js';
 
 export const FORMULA_TEXT_VERSION = '1.0.0';

@@ -21,7 +21,7 @@ cd /path/to/your-project && npm install /path/to/marketing-calculators/packages/
 
 ```js
 // What ROAS breaks even, what ROAS keeps a 10% profit, and is the current ROAS enough?
-import { calculateBreakEvenRoas } from '@pirogov/marketing-calculators';
+import { calculateBreakEvenRoas } from '@staspirogov/marketing-calculators';
 
 const result = calculateBreakEvenRoas({
   currency: 'USD',
@@ -78,7 +78,7 @@ Each example below is a file in [`packages/core/examples`](examples). The output
 
 ```js
 // How much Google Ads budget do 10 new customers a month take?
-import { calculateGoogleAdsBudget } from '@pirogov/marketing-calculators';
+import { calculateGoogleAdsBudget } from '@staspirogov/marketing-calculators';
 
 const result = calculateGoogleAdsBudget({
   currency: 'USD',
@@ -112,7 +112,7 @@ Output:
 
 ```js
 // What is the most this business can pay in ads for a customer, a lead and a click?
-import { calculateCac } from '@pirogov/marketing-calculators';
+import { calculateCac } from '@staspirogov/marketing-calculators';
 
 const result = calculateCac({
   currency: 'USD',
@@ -147,7 +147,7 @@ Output:
 
 ```js
 // What is a customer worth over time, and does the acquisition cost pay back?
-import { calculateLtv } from '@pirogov/marketing-calculators';
+import { calculateLtv } from '@staspirogov/marketing-calculators';
 
 const result = calculateLtv({
   currency: 'USD',
@@ -180,7 +180,7 @@ With monthly churn the result is higher than the common "monthly contribution ÷
 
 ```js
 // CPM of a campaign, then a comparison of two ad platforms.
-import { calculateAdMetrics } from '@pirogov/marketing-calculators';
+import { calculateAdMetrics } from '@staspirogov/marketing-calculators';
 
 const cpm = calculateAdMetrics({ currency: 'USD', mode: 'cpm', cost: 500, impressions: 100000 });
 console.log(cpm.metrics);
@@ -209,7 +209,7 @@ Output:
 
 ```js
 // What is left per order and per month after product cost, fees, refunds, ads and fixed costs?
-import { calculateShopifyProfit } from '@pirogov/marketing-calculators';
+import { calculateShopifyProfit } from '@staspirogov/marketing-calculators';
 
 const result = calculateShopifyProfit({
   currency: 'USD',
@@ -246,7 +246,7 @@ Output:
 
 ```js
 // Size a test before it starts, then read a finished one.
-import { calculateAbTest } from '@pirogov/marketing-calculators';
+import { calculateAbTest } from '@staspirogov/marketing-calculators';
 
 const plan = calculateAbTest({ mode: 'plan', baseline_pct: 3, relative_mde_pct: 20, visitors_per_day: 1000 });
 console.log(plan.metrics);
@@ -280,7 +280,7 @@ Output:
 
 ## Install and use
 
-Requires Node.js 20 or later, or any bundler or browser that supports ES modules. The package is ESM only; from CommonJS use `await import('@pirogov/marketing-calculators')`.
+Requires Node.js 20 or later, or any bundler or browser that supports ES modules. The package is ESM only; from CommonJS use `await import('@staspirogov/marketing-calculators')`.
 
 ```bash
 # from a clone of this repository, see the one-minute example above
@@ -288,7 +288,7 @@ npm install /path/to/marketing-calculators/packages/core
 ```
 
 ```js
-import { calculate, calculateLtv, toolNames, inputSchema, FORMULA_VERSION } from '@pirogov/marketing-calculators';
+import { calculate, calculateLtv, toolNames, inputSchema, FORMULA_VERSION } from '@staspirogov/marketing-calculators';
 
 calculateLtv({ order_value: 120, orders_per_year: 4, margin_pct: 45, annual_churn_pct: 40 });
 calculate('calculate_ltv', { order_value: 120, orders_per_year: 4, margin_pct: 45, annual_churn_pct: 40 }); // the same call by name
@@ -298,7 +298,7 @@ inputSchema('calculate_ltv');   // JSON Schema (draft 2020-12) of the input
 FORMULA_VERSION;                // '1.0.0'
 ```
 
-The schemas are also shipped as a file: `import schemas from '@pirogov/marketing-calculators/schemas.json' with { type: 'json' }`.
+The schemas are also shipped as a file: `import schemas from '@staspirogov/marketing-calculators/schemas.json' with { type: 'json' }`.
 
 To use it from a clone instead of npm:
 

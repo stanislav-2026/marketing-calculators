@@ -1,5 +1,5 @@
 // What ROAS breaks even, what ROAS keeps a 10% profit, and is the current ROAS enough?
-import { calculateBreakEvenRoas } from '@pirogov/marketing-calculators';
+import { calculateBreakEvenRoas } from '@staspirogov/marketing-calculators';
 
 const result = calculateBreakEvenRoas({
   currency: 'USD',

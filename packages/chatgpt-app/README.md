@@ -8,7 +8,7 @@ This is the code behind the hosted server at `https://mcp.staspirogov.pro/mcp`. 
 
 | Path | Purpose |
 |---|---|
-| `src/app.js` | The server: tool list, `show_calculator`, the widget resource and its metadata. Imports the tools from `@pirogov/marketing-calculators-mcp` and adds to them; it does not copy them |
+| `src/app.js` | The server: tool list, `show_calculator`, the widget resource and its metadata. Imports the tools from `@staspirogov/marketing-calculators-mcp` and adds to them; it does not copy them |
 | `src/http.js`, `src/stdio.js` | Streamable HTTP and stdio entry points |
 | `src/flows.js` | Which numbers go from one calculator to the next. Shared by the server and the widget |
 | `src/compare.js` | Scenario A against scenario B: changed inputs, absolute and relative difference |

@@ -1,5 +1,5 @@
 // What is a customer worth over time, and does the acquisition cost pay back?
-import { calculateLtv } from '@pirogov/marketing-calculators';
+import { calculateLtv } from '@staspirogov/marketing-calculators';
 
 const result = calculateLtv({
   currency: 'USD',

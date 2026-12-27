@@ -11,7 +11,7 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 import { LATEST_PROTOCOL_VERSION } from '@modelcontextprotocol/sdk/types.js';
-import { calculate, inputSchema, toolNames, tools, FORMULA_VERSION } from '@pirogov/marketing-calculators';
+import { calculate, inputSchema, toolNames, tools, FORMULA_VERSION } from '@staspirogov/marketing-calculators';
 import { startHttpServer } from '../src/http.js';
 
 const here = (path) => fileURLToPath(new URL(path, import.meta.url));

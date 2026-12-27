@@ -1,5 +1,5 @@
 {
-  "name": "@pirogov/marketing-calculators-mcp",
+  "name": "@staspirogov/marketing-calculators-mcp",
   "version": "1.0.0",
   "description": "MCP server for seven marketing calculators: Google Ads budget, CAC, LTV, break-even ROAS, CPM/CPC/CTR, Shopify profit and A/B tests. Stdio and Streamable HTTP.",
   "type": "module",
@@ -24,6 +24,6 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.3",
-    "@pirogov/marketing-calculators": "file:../core"
+    "@staspirogov/marketing-calculators": "file:../core"
   }
 }

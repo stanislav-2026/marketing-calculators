@@ -1,5 +1,5 @@
 // How much Google Ads budget do 10 new customers a month take?
-import { calculateGoogleAdsBudget } from '@pirogov/marketing-calculators';
+import { calculateGoogleAdsBudget } from '@staspirogov/marketing-calculators';
 
 const result = calculateGoogleAdsBudget({
   currency: 'USD',

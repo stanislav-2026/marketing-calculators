@@ -11,12 +11,8 @@ It is the calculation module behind the web calculators at <https://staspirogov.
 
 ## One-minute example
 
-The package is not on npm yet. Build it from a clone and install it into your project from the folder:
-
 ```bash
-git clone https://github.com/stanislav-2026/marketing-calculators.git
-cd marketing-calculators/packages/core && npm ci && npm run build
-cd /path/to/your-project && npm install /path/to/marketing-calculators/packages/core
+npm install @staspirogov/marketing-calculators
 ```
 
 ```js
@@ -68,11 +64,11 @@ Output:
 
 `calculateLtv` also needs exactly one of `annual_churn_pct` or `monthly_churn_pct`.
 
-Every function takes one plain object and returns a result object. `calculate(tool, input)` does the same by tool name. Field-by-field input descriptions with ranges and defaults are in [`schemas/schemas.json`](../../schemas/schemas.json) and are also available at run time through `inputSchema(name)`. The formulas are written out in [docs/formulas.md](../../docs/formulas.md) and the limits of each calculator in [docs/limits.md](../../docs/limits.md).
+Every function takes one plain object and returns a result object. `calculate(tool, input)` does the same by tool name. Field-by-field input descriptions with ranges and defaults are in [`schemas/schemas.json`](https://github.com/stanislav-2026/marketing-calculators/blob/main/schemas/schemas.json) and are also available at run time through `inputSchema(name)`. The formulas are written out in [docs/formulas.md](https://github.com/stanislav-2026/marketing-calculators/blob/main/docs/formulas.md) and the limits of each calculator in [docs/limits.md](https://github.com/stanislav-2026/marketing-calculators/blob/main/docs/limits.md).
 
 ## Worked examples
 
-Each example below is a file in [`packages/core/examples`](examples). The output shown is what the file printed when this README was built.
+Each example below is a file in [`packages/core/examples`](https://github.com/stanislav-2026/marketing-calculators/blob/main/packages/core/examples). The output shown is what the file printed when this README was built.
 
 ### Google Ads budget
 
@@ -174,7 +170,7 @@ Output:
 }
 ```
 
-With monthly churn the result is higher than the common "monthly contribution ÷ monthly churn" formula: $1,044 against $800 for a $100 monthly order, 40% margin and 5% churn. See [why](../../docs/formulas.md#yearly-or-monthly-churn-check-which-one-you-have).
+With monthly churn the result is higher than the common "monthly contribution ÷ monthly churn" formula: $1,044 against $800 for a $100 monthly order, 40% margin and 5% churn. See [why](https://github.com/stanislav-2026/marketing-calculators/blob/main/docs/formulas.md#yearly-or-monthly-churn-check-which-one-you-have).
 
 ### CPM, CPC and CTR
 
@@ -283,8 +279,7 @@ Output:
 Requires Node.js 20 or later, or any bundler or browser that supports ES modules. The package is ESM only; from CommonJS use `await import('@staspirogov/marketing-calculators')`.
 
 ```bash
-# from a clone of this repository, see the one-minute example above
-npm install /path/to/marketing-calculators/packages/core
+npm install @staspirogov/marketing-calculators
 ```
 
 ```js
@@ -300,11 +295,7 @@ FORMULA_VERSION;                // '1.0.0'
 
 The schemas are also shipped as a file: `import schemas from '@staspirogov/marketing-calculators/schemas.json' with { type: 'json' }`.
 
-To use it from a clone instead of npm:
-
-```bash
-cd packages/core && npm ci && npm run build
-```
+To use it from a clone instead of npm, build it with `cd packages/core && npm ci && npm run build` and install that folder by its path.
 
 ## Input rules
 
@@ -384,15 +375,15 @@ calculate('calculate_google_ads_budget', { customers: 10, close_rate_pct: 0, con
 | `INVALID_MODE` | `mode` is missing or is not one of the modes of that calculator. |
 | `INVALID_CURRENCY` | `currency` is not three upper-case letters. |
 
-Warning codes (for example `NON_POSITIVE_CONTRIBUTION`, `UNREACHABLE_TARGET`, `SMALL_SAMPLE`) are described next to the formulas in [docs/formulas.md](../../docs/formulas.md).
+Warning codes (for example `NON_POSITIVE_CONTRIBUTION`, `UNREACHABLE_TARGET`, `SMALL_SAMPLE`) are described next to the formulas in [docs/formulas.md](https://github.com/stanislav-2026/marketing-calculators/blob/main/docs/formulas.md).
 
 ## Rounding
 
-The library does not round. It removes binary floating-point noise only (33.599999999999994 becomes 33.6). Planning counts such as sample size and days are rounded up because they are plans; forecasts such as leads and clicks stay continuous. Round for display in your own interface. Details: [docs/formulas.md](../../docs/formulas.md#rounding).
+The library does not round. It removes binary floating-point noise only (33.599999999999994 becomes 33.6). Planning counts such as sample size and days are rounded up because they are plans; forecasts such as leads and clicks stay continuous. Round for display in your own interface. Details: [docs/formulas.md](https://github.com/stanislav-2026/marketing-calculators/blob/main/docs/formulas.md#rounding).
 
 ## MCP server
 
-[`packages/mcp`](../../packages/mcp) exposes the same seven calculators as read-only tools for MCP clients, over stdio and Streamable HTTP. Setup for Claude Code, Claude Desktop and remote connectors: [docs/claude-connector.md](../../docs/claude-connector.md).
+[`packages/mcp`](https://github.com/stanislav-2026/marketing-calculators/blob/main/packages/mcp) exposes the same seven calculators as read-only tools for MCP clients, over stdio and Streamable HTTP. Setup for Claude Code, Claude Desktop and remote connectors: [docs/claude-connector.md](https://github.com/stanislav-2026/marketing-calculators/blob/main/docs/claude-connector.md).
 
 ## Tests
 
@@ -402,17 +393,17 @@ node tools/run-acceptance.mjs ../packages/core/dist/index.js actual.json
 node acceptance/compare.mjs actual.json
 ```
 
-The last command prints `PASS 47/47 | FAIL 0`. The 47 acceptance cases in [`acceptance/cases.json`](../../acceptance/cases.json) are synthetic and can be used to check any other implementation of the same formulas; see [acceptance/README.md](../../acceptance/README.md). The unit tests also cover error codes, the schemas and 4,000 random inputs per calculator mode to make sure no result contains NaN or Infinity.
+The last command prints `PASS 47/47 | FAIL 0`. The 47 acceptance cases in [`acceptance/cases.json`](https://github.com/stanislav-2026/marketing-calculators/blob/main/acceptance/cases.json) are synthetic and can be used to check any other implementation of the same formulas; see [acceptance/README.md](https://github.com/stanislav-2026/marketing-calculators/blob/main/acceptance/README.md). The unit tests also cover error codes, the schemas and 4,000 random inputs per calculator mode to make sure no result contains NaN or Infinity.
 
 Running the tests needs Node.js 22.18 or later because they execute the TypeScript sources directly. The built package runs on Node.js 20 or later.
 
 ## Versions
 
-Semantic versioning. `FORMULA_VERSION` is separate from the package version and changes only when a result changes. See [CHANGELOG.md](../../CHANGELOG.md).
+Semantic versioning. `FORMULA_VERSION` is separate from the package version and changes only when a result changes. See [CHANGELOG.md](https://github.com/stanislav-2026/marketing-calculators/blob/main/CHANGELOG.md).
 
 ## Reporting a problem
 
-Open an issue in this repository with the function name, the exact input and the result you expected. Use made-up numbers, not figures from a real business. For security reports see [SECURITY.md](../../SECURITY.md). To contribute, see [CONTRIBUTING.md](../../CONTRIBUTING.md).
+Open an issue in this repository with the function name, the exact input and the result you expected. Use made-up numbers, not figures from a real business. For security reports see [SECURITY.md](https://github.com/stanislav-2026/marketing-calculators/blob/main/SECURITY.md). To contribute, see [CONTRIBUTING.md](https://github.com/stanislav-2026/marketing-calculators/blob/main/CONTRIBUTING.md).
 
 ## What this is not
 
@@ -424,4 +415,4 @@ Stanislav Pirogov, performance marketer since 2013. All calculators: <https://st
 
 ## License
 
-[MIT](../../LICENSE)
+[MIT](https://github.com/stanislav-2026/marketing-calculators/blob/main/LICENSE)

@@ -1,7 +1,7 @@
 # Marketing Calculators MCP server
 
 An MCP server that exposes seven marketing calculators as tools. Every number comes from
-[`@staspirogov/marketing-calculators`](../core), the same module that runs the web calculators at
+[`@staspirogov/marketing-calculators`](https://github.com/stanislav-2026/marketing-calculators/tree/main/packages/core), the same module that runs the web calculators at
 <https://staspirogov.pro/tools/>, so a chat client gets the same result as the web page for the same input.
 
 The server only computes. It keeps no state, stores nothing, calls no other service and no language model, and does not accept URLs, files, API keys, email addresses or store names.
@@ -56,7 +56,19 @@ A tool name outside the seven returns JSON-RPC error `-32602`.
 
 ## Run locally
 
-Requires Node.js 20 or later. From a clone of the repository:
+Requires Node.js 20 or later. Over stdio, for a local client:
+
+```bash
+npx -y @staspirogov/marketing-calculators-mcp
+```
+
+In Claude Code:
+
+```bash
+claude mcp add --transport stdio marketing-calculators -- npx -y @staspirogov/marketing-calculators-mcp
+```
+
+From a clone of the repository, stdio or HTTP:
 
 ```bash
 cd packages/core && npm ci && npm run build
@@ -66,7 +78,7 @@ npm start               # Streamable HTTP on http://127.0.0.1:8787/mcp
 curl http://127.0.0.1:8787/healthz
 ```
 
-Connecting it to Claude Code, Claude Desktop or as a remote connector is described in [docs/claude-connector.md](../../docs/claude-connector.md).
+Connecting it to Claude Code, Claude Desktop or as a remote connector is described in [docs/claude-connector.md](https://github.com/stanislav-2026/marketing-calculators/blob/main/docs/claude-connector.md).
 
 ## HTTP transport
 

@@ -58,9 +58,7 @@ The hosted server receives the numbers your assistant sends. To keep them on you
 TypeScript, ES modules, no runtime dependencies. Works in Node.js 20 or later and in the browser.
 
 ```bash
-git clone https://github.com/stanislav-2026/marketing-calculators.git
-cd marketing-calculators/packages/core && npm ci && npm run build
-cd /path/to/your-project && npm install /path/to/marketing-calculators/packages/core
+npm install @staspirogov/marketing-calculators
 ```
 
 ```js

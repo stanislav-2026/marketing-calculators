@@ -19,9 +19,9 @@ Official documentation:
 - MCP tools: <https://modelcontextprotocol.io/specification/latest/server/tools>
 - MCP Inspector: <https://modelcontextprotocol.io/docs/tools/inspector>
 
-## 1. Build once (local connection only)
+## 1. Build from a clone (optional)
 
-Node.js 20 or later.
+Needed only if you run the server from source. Node.js 20 or later.
 
 ```bash
 git clone https://github.com/stanislav-2026/marketing-calculators.git
@@ -36,6 +36,14 @@ In the commands below, replace `/absolute/path/to/marketing-calculators` with th
 The server runs as a process on your computer. Numbers you type do not leave it through this server.
 
 ### Claude Code
+
+With the published npm package, no clone is needed:
+
+```bash
+claude mcp add --transport stdio marketing-calculators -- npx -y @staspirogov/marketing-calculators-mcp
+```
+
+From a clone:
 
 ```bash
 claude mcp add --transport stdio marketing-calculators -- node /absolute/path/to/marketing-calculators/packages/mcp/src/stdio.js

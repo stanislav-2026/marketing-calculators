@@ -1,0 +1,268 @@
+{
+  "prompt": "Same plan, but what if a click costs $5 instead of $4?",
+  "tool": "show_calculator",
+  "arguments": {
+    "calculator": "calculate_google_ads_budget",
+    "input": {
+      "currency": "USD",
+      "customers": 10,
+      "close_rate_pct": 20,
+      "conversion_rate_pct": 5,
+      "cpc": 4,
+      "contribution_per_customer": 900,
+      "monthly_fee": 0,
+      "available_ad_spend": 2000
+    },
+    "compare_input": {
+      "currency": "USD",
+      "customers": 10,
+      "close_rate_pct": 20,
+      "conversion_rate_pct": 5,
+      "cpc": 5,
+      "contribution_per_customer": 900,
+      "monthly_fee": 0,
+      "available_ad_spend": 2000
+    }
+  },
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Scenario A\nGoogle Ads Budget Calculator | USD | formula version 1.0.0\nMetrics (unrounded):\n- leads: 50 (leads per month)\n- clicks: 1000 (clicks per month)\n- monthly_ad_spend: 4000 (currency per month)\n- daily_ad_spend: 131.57894736842 (currency per day)\n- cpl: 80 (currency per lead)\n- paid_cac: 400 (currency per customer)\n- cost_per_customer_with_fee: 400 (currency per customer)\n- total_monthly_cost: 4000 (currency per month)\n- profit_after_ads: 5000 (currency per month)\n- break_even_cpc: 9 (currency per click)\n- forecast_clicks: 500 (clicks per month)\n- forecast_leads: 25 (leads per month)\n- forecast_customers: 5 (customers per month)\n- forecast_daily_ad_spend: 65.789473684211 (currency per day)\nAssumptions:\n- Leads, clicks and customers are continuous forecasts, not rounded plans.\n- The daily budget is the monthly budget divided by 30.4 days.\n- Conversion rate, close rate and click price are assumed to stay the same at any volume.\n- Media spend and the management fee are shown separately.\nWeb version: https://staspirogov.pro/tools/google-ads-budget-calculator/\n\nScenario B\nGoogle Ads Budget Calculator | USD | formula version 1.0.0\nMetrics (unrounded):\n- leads: 50 (leads per month)\n- clicks: 1000 (clicks per month)\n- monthly_ad_spend: 5000 (currency per month)\n- daily_ad_spend: 164.47368421053 (currency per day)\n- cpl: 100 (currency per lead)\n- paid_cac: 500 (currency per customer)\n- cost_per_customer_with_fee: 500 (currency per customer)\n- total_monthly_cost: 5000 (currency per month)\n- profit_after_ads: 4000 (currency per month)\n- break_even_cpc: 9 (currency per click)\n- forecast_clicks: 400 (clicks per month)\n- forecast_leads: 20 (leads per month)\n- forecast_customers: 4 (customers per month)\n- forecast_daily_ad_spend: 65.789473684211 (currency per day)\nAssumptions:\n- Leads, clicks and customers are continuous forecasts, not rounded plans.\n- The daily budget is the monthly budget divided by 30.4 days.\n- Conversion rate, close rate and click price are assumed to stay the same at any volume.\n- Media spend and the management fee are shown separately.\nWeb version: https://staspirogov.pro/tools/google-ads-budget-calculator/\n\nChanged inputs (A to B):\n- cpc: 4 to 5\nDifference, B minus A (base is scenario A):\n- leads: 50 to 50, change 0 (0%)\n- clicks: 1000 to 1000, change 0 (0%)\n- monthly_ad_spend: 4000 to 5000, change 1000 (25%)\n- daily_ad_spend: 131.57894736842 to 164.47368421053, change 32.8947368421 (25%)\n- cpl: 80 to 100, change 20 (25%)\n- paid_cac: 400 to 500, change 100 (25%)\n- cost_per_customer_with_fee: 400 to 500, change 100 (25%)\n- total_monthly_cost: 4000 to 5000, change 1000 (25%)\n- profit_after_ads: 5000 to 4000, change -1000 (-20%)\n- break_even_cpc: 9 to 9, change 0 (0%)\n- forecast_clicks: 500 to 400, change -100 (-20%)\n- forecast_leads: 25 to 20, change -5 (-20%)\n- forecast_customers: 5 to 4, change -1 (-20%)\n- forecast_daily_ad_spend: 65.789473684211 to 65.789473684211, change 0 (0%)"
+      }
+    ],
+    "structuredContent": {
+      "view": "calculator",
+      "calculator": "calculate_google_ads_budget",
+      "scenario_a": {
+        "input": {
+          "currency": "USD",
+          "customers": 10,
+          "close_rate_pct": 20,
+          "conversion_rate_pct": 5,
+          "cpc": 4,
+          "contribution_per_customer": 900,
+          "monthly_fee": 0,
+          "available_ad_spend": 2000
+        },
+        "result": {
+          "ok": true,
+          "tool": "calculate_google_ads_budget",
+          "formula_version": "1.0.0",
+          "currency": "USD",
+          "metrics": {
+            "leads": 50,
+            "clicks": 1000,
+            "monthly_ad_spend": 4000,
+            "daily_ad_spend": 131.57894736842,
+            "cpl": 80,
+            "paid_cac": 400,
+            "cost_per_customer_with_fee": 400,
+            "total_monthly_cost": 4000,
+            "profit_after_ads": 5000,
+            "break_even_cpc": 9,
+            "forecast_clicks": 500,
+            "forecast_leads": 25,
+            "forecast_customers": 5,
+            "forecast_daily_ad_spend": 65.789473684211
+          },
+          "warnings": [],
+          "warning_details": [],
+          "assumptions": [
+            "Leads, clicks and customers are continuous forecasts, not rounded plans.",
+            "The daily budget is the monthly budget divided by 30.4 days.",
+            "Conversion rate, close rate and click price are assumed to stay the same at any volume.",
+            "Media spend and the management fee are shown separately."
+          ],
+          "units": {
+            "leads": "leads per month",
+            "clicks": "clicks per month",
+            "monthly_ad_spend": "currency per month",
+            "daily_ad_spend": "currency per day",
+            "cpl": "currency per lead",
+            "paid_cac": "currency per customer",
+            "cost_per_customer_with_fee": "currency per customer",
+            "total_monthly_cost": "currency per month",
+            "profit_after_ads": "currency per month",
+            "break_even_cpc": "currency per click",
+            "forecast_clicks": "clicks per month",
+            "forecast_leads": "leads per month",
+            "forecast_customers": "customers per month",
+            "forecast_daily_ad_spend": "currency per day"
+          },
+          "calculator_url": "https://staspirogov.pro/tools/google-ads-budget-calculator/"
+        }
+      },
+      "scenario_b": {
+        "input": {
+          "currency": "USD",
+          "customers": 10,
+          "close_rate_pct": 20,
+          "conversion_rate_pct": 5,
+          "cpc": 5,
+          "contribution_per_customer": 900,
+          "monthly_fee": 0,
+          "available_ad_spend": 2000
+        },
+        "result": {
+          "ok": true,
+          "tool": "calculate_google_ads_budget",
+          "formula_version": "1.0.0",
+          "currency": "USD",
+          "metrics": {
+            "leads": 50,
+            "clicks": 1000,
+            "monthly_ad_spend": 5000,
+            "daily_ad_spend": 164.47368421053,
+            "cpl": 100,
+            "paid_cac": 500,
+            "cost_per_customer_with_fee": 500,
+            "total_monthly_cost": 5000,
+            "profit_after_ads": 4000,
+            "break_even_cpc": 9,
+            "forecast_clicks": 400,
+            "forecast_leads": 20,
+            "forecast_customers": 4,
+            "forecast_daily_ad_spend": 65.789473684211
+          },
+          "warnings": [],
+          "warning_details": [],
+          "assumptions": [
+            "Leads, clicks and customers are continuous forecasts, not rounded plans.",
+            "The daily budget is the monthly budget divided by 30.4 days.",
+            "Conversion rate, close rate and click price are assumed to stay the same at any volume.",
+            "Media spend and the management fee are shown separately."
+          ],
+          "units": {
+            "leads": "leads per month",
+            "clicks": "clicks per month",
+            "monthly_ad_spend": "currency per month",
+            "daily_ad_spend": "currency per day",
+            "cpl": "currency per lead",
+            "paid_cac": "currency per customer",
+            "cost_per_customer_with_fee": "currency per customer",
+            "total_monthly_cost": "currency per month",
+            "profit_after_ads": "currency per month",
+            "break_even_cpc": "currency per click",
+            "forecast_clicks": "clicks per month",
+            "forecast_leads": "leads per month",
+            "forecast_customers": "customers per month",
+            "forecast_daily_ad_spend": "currency per day"
+          },
+          "calculator_url": "https://staspirogov.pro/tools/google-ads-budget-calculator/"
+        }
+      },
+      "comparison": {
+        "comparable": true,
+        "changed_inputs": [
+          {
+            "field": "cpc",
+            "a": 4,
+            "b": 5
+          }
+        ],
+        "metrics": [
+          {
+            "key": "leads",
+            "a": 50,
+            "b": 50,
+            "abs": 0,
+            "rel_pct": 0
+          },
+          {
+            "key": "clicks",
+            "a": 1000,
+            "b": 1000,
+            "abs": 0,
+            "rel_pct": 0
+          },
+          {
+            "key": "monthly_ad_spend",
+            "a": 4000,
+            "b": 5000,
+            "abs": 1000,
+            "rel_pct": 25
+          },
+          {
+            "key": "daily_ad_spend",
+            "a": 131.57894736842,
+            "b": 164.47368421053,
+            "abs": 32.8947368421,
+            "rel_pct": 25
+          },
+          {
+            "key": "cpl",
+            "a": 80,
+            "b": 100,
+            "abs": 20,
+            "rel_pct": 25
+          },
+          {
+            "key": "paid_cac",
+            "a": 400,
+            "b": 500,
+            "abs": 100,
+            "rel_pct": 25
+          },
+          {
+            "key": "cost_per_customer_with_fee",
+            "a": 400,
+            "b": 500,
+            "abs": 100,
+            "rel_pct": 25
+          },
+          {
+            "key": "total_monthly_cost",
+            "a": 4000,
+            "b": 5000,
+            "abs": 1000,
+            "rel_pct": 25
+          },
+          {
+            "key": "profit_after_ads",
+            "a": 5000,
+            "b": 4000,
+            "abs": -1000,
+            "rel_pct": -20
+          },
+          {
+            "key": "break_even_cpc",
+            "a": 9,
+            "b": 9,
+            "abs": 0,
+            "rel_pct": 0
+          },
+          {
+            "key": "forecast_clicks",
+            "a": 500,
+            "b": 400,
+            "abs": -100,
+            "rel_pct": -20
+          },
+          {
+            "key": "forecast_leads",
+            "a": 25,
+            "b": 20,
+            "abs": -5,
+            "rel_pct": -20
+          },
+          {
+            "key": "forecast_customers",
+            "a": 5,
+            "b": 4,
+            "abs": -1,
+            "rel_pct": -20
+          },
+          {
+            "key": "forecast_daily_ad_spend",
+            "a": 65.789473684211,
+            "b": 65.789473684211,
+            "abs": 0,
+            "rel_pct": 0
+          }
+        ]
+      }
+    },
+    "isError": false
+  }
+}

@@ -17,3 +17,8 @@ First public version.
 ### MCP server
 
 - The seven calculators as read-only MCP tools over stdio and Streamable HTTP.
+- `packages/chatgpt-app`: the server that runs at `https://mcp.staspirogov.pro/mcp`. It adds `show_calculator` and a result card for clients that support MCP Apps.
+
+### Documentation
+
+- LTV: an example of how monthly churn changes the result ($1,044 against $800).

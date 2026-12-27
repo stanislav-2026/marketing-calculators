@@ -1,0 +1,41 @@
+{
+  "prompt": "I made $80,000 in revenue. What is my break-even ROAS?",
+  "tool": "show_calculator",
+  "arguments": {
+    "calculator": "calculate_break_even_roas",
+    "input": {
+      "currency": "USD",
+      "order_value": 80
+    }
+  },
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Error MISSING_FIELD in field product_cost: Enter product cost.\nNothing was calculated. Fix the input and call calculate_break_even_roas again.\nWeb version: https://staspirogov.pro/tools/break-even-roas-calculator/"
+      }
+    ],
+    "structuredContent": {
+      "view": "calculator",
+      "calculator": "calculate_break_even_roas",
+      "scenario_a": {
+        "input": {
+          "currency": "USD",
+          "order_value": 80
+        },
+        "result": {
+          "ok": false,
+          "tool": "calculate_break_even_roas",
+          "formula_version": "1.0.0",
+          "error": {
+            "code": "MISSING_FIELD",
+            "field": "product_cost",
+            "message": "Enter product cost."
+          },
+          "calculator_url": "https://staspirogov.pro/tools/break-even-roas-calculator/"
+        }
+      }
+    },
+    "isError": true
+  }
+}

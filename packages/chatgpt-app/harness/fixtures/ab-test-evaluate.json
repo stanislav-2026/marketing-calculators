@@ -1,0 +1,80 @@
+{
+  "prompt": "A: 420 conversions from 14,000 users. B: 504 from 14,000. Is B better at 95% confidence?",
+  "tool": "show_calculator",
+  "arguments": {
+    "calculator": "calculate_ab_test",
+    "input": {
+      "confidence_pct": 95,
+      "mode": "evaluate",
+      "n_a": 14000,
+      "x_a": 420,
+      "n_b": 14000,
+      "x_b": 504
+    }
+  },
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "A/B Test Calculator | mode evaluate | formula version 1.0.0\nMetrics (unrounded):\n- a_pct: 3 (percent)\n- b_pct: 3.6 (percent)\n- delta_pp: 0.6 (percentage points, B minus A)\n- relative_lift_pct: 20 (percent of A)\n- z: 2.8101536309495 (z-score)\n- p_value: 0.0049517856642372 (two-sided probability)\n- ci_low_pp: 0.18158424760296 (percentage points)\n- ci_high_pp: 1.018415752397 (percentage points)\n- decision: b (a | b | inconclusive | insufficient_data)\nAssumptions:\n- Two-sided pooled z-test for the p-value and an unpooled normal interval for the difference.\n- Users must be randomised, independent and counted once.\n- One comparison, checked once. Several variants, several metrics or early stopping need a correction.\n- A result without a proven difference does not prove the versions are equal.\nWeb version: https://staspirogov.pro/tools/ab-test-calculator/"
+      }
+    ],
+    "structuredContent": {
+      "view": "calculator",
+      "calculator": "calculate_ab_test",
+      "scenario_a": {
+        "input": {
+          "confidence_pct": 95,
+          "mode": "evaluate",
+          "n_a": 14000,
+          "x_a": 420,
+          "n_b": 14000,
+          "x_b": 504
+        },
+        "result": {
+          "ok": true,
+          "tool": "calculate_ab_test",
+          "formula_version": "1.0.0",
+          "mode": "evaluate",
+          "metrics": {
+            "a_pct": 3,
+            "b_pct": 3.6,
+            "delta_pp": 0.6,
+            "relative_lift_pct": 20,
+            "z": 2.8101536309495,
+            "p_value": 0.0049517856642372,
+            "ci_low_pp": 0.18158424760296,
+            "ci_high_pp": 1.018415752397,
+            "decision": "b"
+          },
+          "warnings": [],
+          "warning_details": [],
+          "assumptions": [
+            "Two-sided pooled z-test for the p-value and an unpooled normal interval for the difference.",
+            "Users must be randomised, independent and counted once.",
+            "One comparison, checked once. Several variants, several metrics or early stopping need a correction.",
+            "A result without a proven difference does not prove the versions are equal."
+          ],
+          "units": {
+            "expected_pct": "percent",
+            "absolute_mde_pp": "percentage points",
+            "n_per_arm": "users per variant",
+            "n_total": "users",
+            "days": "days",
+            "a_pct": "percent",
+            "b_pct": "percent",
+            "delta_pp": "percentage points, B minus A",
+            "relative_lift_pct": "percent of A",
+            "z": "z-score",
+            "p_value": "two-sided probability",
+            "ci_low_pp": "percentage points",
+            "ci_high_pp": "percentage points",
+            "decision": "a | b | inconclusive | insufficient_data"
+          },
+          "calculator_url": "https://staspirogov.pro/tools/ab-test-calculator/"
+        }
+      }
+    },
+    "isError": false
+  }
+}

@@ -1,6 +1,15 @@
 # Connecting the Marketing Calculators MCP server to Claude
 
-Status of this document: the local (stdio) setup below was tested with the SDK client and MCP Inspector. **No public server is deployed.** `https://mcp.staspirogov.pro/mcp` is a planned address, used here as a template; nothing answers there yet. Steps for Claude Desktop, Claude Code and the remote connector follow the official documentation as read on 2026-12-25 and were not run in those clients. Check the linked pages before relying on menu names.
+The quickest way is the hosted server: `https://mcp.staspirogov.pro/mcp`. It needs no key and no account. In Claude Code:
+
+```bash
+claude mcp add --transport http marketing-calculators https://mcp.staspirogov.pro/mcp
+claude mcp list
+```
+
+The second command should show `marketing-calculators ... Connected`. For Claude in the browser, on the desktop or on the phone go to [section 3](#3-remote-connection-streamable-http). To keep your numbers on your own computer, run the server locally: [section 2](#2-local-connection-stdio).
+
+What was tested and when is listed in [the last table](#clients-checked-so-far). Menu names in clients change; the official pages below are the reference.
 
 Official documentation:
 
@@ -10,12 +19,12 @@ Official documentation:
 - MCP tools: <https://modelcontextprotocol.io/specification/latest/server/tools>
 - MCP Inspector: <https://modelcontextprotocol.io/docs/tools/inspector>
 
-## 1. Build once
+## 1. Build once (local connection only)
 
 Node.js 20 or later.
 
 ```bash
-git clone <repository-url> marketing-calculators
+git clone https://github.com/stanislav-2026/marketing-calculators.git
 cd marketing-calculators/packages/core && npm ci && npm run build
 cd ../mcp && npm ci
 ```
@@ -54,7 +63,7 @@ Restart Claude Desktop after saving. Local servers configured this way are not a
 
 ## 3. Remote connection (Streamable HTTP)
 
-Template address: `https://mcp.staspirogov.pro/mcp`. Use it only after the server is deployed there and section 5 passes against it.
+Address: `https://mcp.staspirogov.pro/mcp`. The server offers the seven calculators and `show_calculator`, which also draws a result card in clients that support it. The numbers your assistant sends are processed on that server: it does not store them and does not write them to its log.
 
 ### Claude (claude.ai, Claude Desktop, mobile) on an individual plan
 
@@ -67,8 +76,6 @@ Template address: `https://mcp.staspirogov.pro/mcp`. Use it only after the serve
 
 On Team and Enterprise plans an owner adds the connector first under Organization settings, Connectors; members then connect to it from the connectors page.
 
-Putting a server online does not install it for anyone. Each user (or organization owner) adds the URL themselves.
-
 ### Claude Code
 
 ```bash
@@ -77,7 +84,9 @@ claude mcp add --transport http marketing-calculators https://mcp.staspirogov.pr
 
 For a local HTTP test use the local address instead: `claude mcp add --transport http marketing-calculators-local http://127.0.0.1:8787/mcp`.
 
-## 4. What a public deployment needs
+## 4. Running your own public server
+
+You do not need this section to use the calculators.
 
 Requirements stated by the Claude documentation for custom connectors:
 
@@ -88,13 +97,13 @@ What this server needs on the host:
 
 | Item | Value |
 |---|---|
-| DNS | `mcp.staspirogov.pro` pointing at the host (A and AAAA records as applicable) |
+| DNS | Your host name, `mcp.example.com` below, pointing at the host (A and AAAA records as applicable) |
 | TLS | A valid certificate for that name on the reverse proxy |
 | Process | `node packages/mcp/src/http.js`, bound to `127.0.0.1`, run by a service manager as a user without a login shell |
-| Environment | `MCP_HOST=127.0.0.1`, `MCP_PORT=8787`, `MCP_ALLOWED_HOSTS=mcp.staspirogov.pro`, `MCP_TRUST_PROXY=1` |
+| Environment | `MCP_HOST=127.0.0.1`, `MCP_PORT=8787`, `MCP_ALLOWED_HOSTS=mcp.example.com`, `MCP_TRUST_PROXY=1` |
 | Reverse proxy | Forward `POST /mcp` and `GET /healthz` to `127.0.0.1:8787`; pass `Host`; append the client address to `X-Forwarded-For`; no response buffering changes are needed because responses are plain JSON |
 | Proxy logging | Access log without request bodies and without query strings; no APM agent that captures payloads |
-| Health check | `GET https://mcp.staspirogov.pro/healthz` returns 200 and `{"status":"ok",...}` |
+| Health check | `GET https://mcp.example.com/healthz` returns 200 and `{"status":"ok",...}` |
 | Privacy text | The site's privacy policy must say that numbers sent to the remote server are processed on that host, what the proxy logs and for how long |
 
 `MCP_ALLOWED_ORIGINS` can stay empty: connector traffic is server-to-server and carries no `Origin` header. Add an origin only for a browser-based client you control. The full variable table is in [packages/mcp/README.md](../packages/mcp/README.md).
@@ -110,7 +119,7 @@ After=network.target
 [Service]
 User=mcp
 WorkingDirectory=/opt/marketing-calculators/packages/mcp
-Environment=MCP_HOST=127.0.0.1 MCP_PORT=8787 MCP_ALLOWED_HOSTS=mcp.staspirogov.pro MCP_TRUST_PROXY=1
+Environment=MCP_HOST=127.0.0.1 MCP_PORT=8787 MCP_ALLOWED_HOSTS=mcp.example.com MCP_TRUST_PROXY=1
 ExecStart=/usr/bin/node src/http.js
 Restart=on-failure
 NoNewPrivileges=true
@@ -126,7 +135,7 @@ WantedBy=multi-user.target
 server {
     listen 443 ssl;
     listen [::]:443 ssl;
-    server_name mcp.staspirogov.pro;
+    server_name mcp.example.com;
     # ssl_certificate and ssl_certificate_key for this name
 
     client_max_body_size 64k;
@@ -174,6 +183,8 @@ Expected from `calculate_break_even_roas`: break-even ROAS 2.38, target ROAS 3.1
 | MCP Inspector 2.20.0, CLI mode | stdio | 7 tools listed, each of the 7 called, error case returned `ZERO_RATE` | 2026-12-25 |
 | MCP Inspector 2.20.0, CLI mode | Streamable HTTP on 127.0.0.1 | one tool call returned the expected metrics | 2026-12-25 |
 | MCP Inspector, browser UI | | not tested | |
-| Claude Code | stdio, HTTP | not tested | |
+| Claude Code 2.1.358, `claude mcp list` | stdio and the hosted server | both connected | 2026-12-27 |
 | Claude Desktop | stdio | not tested | |
-| Claude custom connector (remote) | HTTPS | not tested: no public deployment | |
+| SDK client against the hosted server | HTTPS | 8 tools listed, 47 acceptance cases match | 2026-12-25 |
+| ChatGPT, developer mode | HTTPS | six test prompts answered through the tools | 2026-12-25 |
+| Claude custom connector (remote) | HTTPS | not tested | |

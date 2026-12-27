@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculator card test host</title>
+<style>
+  html { color-scheme: light dark; }
+  body { margin: 0; padding: 16px; font: 15px/1.4 system-ui, sans-serif; background: #fff; color: #111; }
+  body.dark { background: #212121; color: #eee; }
+  p.bubble { max-width: 560px; margin: 0 auto 12px; padding: 10px 14px; border-radius: 16px; background: #f1f1f1; }
+  body.dark p.bubble { background: #303030; }
+  #frame { display: block; width: 100%; max-width: 720px; margin: 0 auto; border: 1px solid #d9d9d9; border-radius: 16px; height: 120px; background: transparent; }
+  body.dark #frame { border-color: #444; }
+  body.fullscreen { padding: 0; } body.fullscreen p.bubble { display: none; }
+  body.fullscreen #frame { max-width: none; border: 0; border-radius: 0; min-height: 100vh; }
+</style>
+</head>
+<body>
+<p class="bubble" id="prompt"></p>
+<iframe id="frame" title="Calculator card" sandbox="allow-scripts"></iframe>
+<script src="/host.js"></script>
+</body>
+</html>

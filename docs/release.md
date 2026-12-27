@@ -6,14 +6,13 @@ Nothing in this repository publishes by itself. CI builds and tests only and hol
 
 - Confirm the npm scope and package names (`@pirogov/marketing-calculators`, `@pirogov/marketing-calculators-mcp`) and that the publishing account owns the scope.
 - Confirm the license (MIT in this repository).
-- Add `repository` and `bugs` fields with the real repository URL to both `package.json` files.
-- In `packages/mcp/package.json`, replace the local dependency `"@pirogov/marketing-calculators": "file:../core"` with the exact published version, for example `"1.0.0"`, and regenerate `packages/mcp/package-lock.json`. The `file:` form is for development from a clone and must not be published.
+- `packages/mcp` depends on the core as `file:../core`, which works in a clone and must not be published. `node scripts/pack-mcp.mjs <directory>` builds a tarball with the exact core version instead. Publish that tarball, not the folder.
 
 ## Repository settings
 
-- Description: `Seven marketing calculators as pure functions: Google Ads budget, CAC, LTV, break-even ROAS, CPM/CPC/CTR, Shopify profit and A/B tests. TypeScript library and MCP server.`
+- Description: `Marketing calculators with documented formulas: ROAS, CAC, LTV, ad budget, A/B tests. Web app, TypeScript library and MCP server.`
 - Website: `https://staspirogov.pro/tools/`
-- Topics: `marketing-calculators`, `roas`, `customer-acquisition-cost`, `google-ads`, `ecommerce`, `ab-testing`
+- Topics: `marketing-calculators`, `roas`, `customer-acquisition-cost`, `google-ads`, `ecommerce`, `ab-testing`, `mcp`, `model-context-protocol`, `typescript`, `marketing-analytics`, `ppc`
 - Enable private vulnerability reporting (Settings, Security), which `SECURITY.md` refers to.
 - Protect `main`: require the CI checks.
 
@@ -31,7 +30,7 @@ Nothing in this repository publishes by itself. CI builds and tests only and hol
    ```
 4. Look at what would be published: `cd packages/core && npm pack --dry-run`.
 5. Commit, wait for CI to pass on `main`, then tag: `git tag v1.0.0 && git push origin v1.0.0`.
-6. Publish the core, then the MCP server. Prefer npm trusted publishing from a protected CI environment (<https://docs.npmjs.com/trusted-publishers/>); otherwise publish from a clean clone of the tag with two-factor authentication: `npm publish --access public`.
+6. Publish the core, then the MCP server. Prefer npm trusted publishing from a protected CI environment (<https://docs.npmjs.com/trusted-publishers/>); otherwise publish from a clean clone of the tag with two-factor authentication: `npm publish` in `packages/core`, then `node scripts/pack-mcp.mjs out` and `npm publish out/<file>.tgz`.
 7. Create the GitHub release from the tag with the notes below.
 8. Record the tag, the commit and the npm versions.
 

@@ -1,0 +1,53 @@
+{
+  "prompt": "Plan a budget for 10 customers when 0% of leads buy.",
+  "tool": "show_calculator",
+  "arguments": {
+    "calculator": "calculate_google_ads_budget",
+    "input": {
+      "currency": "USD",
+      "customers": 10,
+      "close_rate_pct": 0,
+      "conversion_rate_pct": 5,
+      "cpc": 4,
+      "contribution_per_customer": 900,
+      "monthly_fee": 0,
+      "available_ad_spend": 2000
+    }
+  },
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Error ZERO_RATE in field close_rate_pct: Close rate must be above 0%.\nNothing was calculated. Fix the input and call calculate_google_ads_budget again.\nWeb version: https://staspirogov.pro/tools/google-ads-budget-calculator/"
+      }
+    ],
+    "structuredContent": {
+      "view": "calculator",
+      "calculator": "calculate_google_ads_budget",
+      "scenario_a": {
+        "input": {
+          "currency": "USD",
+          "customers": 10,
+          "close_rate_pct": 0,
+          "conversion_rate_pct": 5,
+          "cpc": 4,
+          "contribution_per_customer": 900,
+          "monthly_fee": 0,
+          "available_ad_spend": 2000
+        },
+        "result": {
+          "ok": false,
+          "tool": "calculate_google_ads_budget",
+          "formula_version": "1.0.0",
+          "error": {
+            "code": "ZERO_RATE",
+            "field": "close_rate_pct",
+            "message": "Close rate must be above 0%."
+          },
+          "calculator_url": "https://staspirogov.pro/tools/google-ads-budget-calculator/"
+        }
+      }
+    },
+    "isError": true
+  }
+}

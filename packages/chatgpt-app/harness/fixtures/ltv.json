@@ -1,0 +1,79 @@
+{
+  "prompt": "Customers order $120 four times a year, margin 45%, 40% leave each year, I pay $135 per customer.",
+  "tool": "show_calculator",
+  "arguments": {
+    "calculator": "calculate_ltv",
+    "input": {
+      "currency": "USD",
+      "order_value": 120,
+      "orders_per_year": 4,
+      "margin_pct": 45,
+      "annual_churn_pct": 40,
+      "paid_cac": 135,
+      "ad_share_pct": 30
+    }
+  },
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Customer Lifetime Value Calculator | USD | formula version 1.0.0\nMetrics (unrounded):\n- annual_churn_pct: 40 (percent per year)\n- annual_revenue: 480 (currency per customer per year)\n- annual_contribution: 216 (currency per customer per year)\n- horizon_years: 2.5 (years)\n- lifetime_revenue: 1200 (currency per customer, over the horizon)\n- ltv_profit: 540 (currency per customer, over the horizon)\n- max_paid_cac: 162 (currency per customer)\n- ltv_cac_ratio: 4 (ratio)\n- payback_months: 7.5 (months)\n- net_after_cac: 405 (currency per customer, over the horizon)\nAssumptions:\n- Lifetime in years is 1 ÷ yearly churn, limited to 5 years.\n- Order value, frequency and margin are assumed to stay the same every year. Nothing is discounted.\n- Lifetime revenue is not profit: compare ad costs with lifetime contribution only.\n- Payback is simple: acquisition cost ÷ monthly contribution.\nWeb version: https://staspirogov.pro/tools/customer-lifetime-value-calculator/"
+      }
+    ],
+    "structuredContent": {
+      "view": "calculator",
+      "calculator": "calculate_ltv",
+      "scenario_a": {
+        "input": {
+          "currency": "USD",
+          "order_value": 120,
+          "orders_per_year": 4,
+          "margin_pct": 45,
+          "annual_churn_pct": 40,
+          "paid_cac": 135,
+          "ad_share_pct": 30
+        },
+        "result": {
+          "ok": true,
+          "tool": "calculate_ltv",
+          "formula_version": "1.0.0",
+          "currency": "USD",
+          "metrics": {
+            "annual_churn_pct": 40,
+            "annual_revenue": 480,
+            "annual_contribution": 216,
+            "horizon_years": 2.5,
+            "lifetime_revenue": 1200,
+            "ltv_profit": 540,
+            "max_paid_cac": 162,
+            "ltv_cac_ratio": 4,
+            "payback_months": 7.5,
+            "net_after_cac": 405
+          },
+          "warnings": [],
+          "warning_details": [],
+          "assumptions": [
+            "Lifetime in years is 1 ÷ yearly churn, limited to 5 years.",
+            "Order value, frequency and margin are assumed to stay the same every year. Nothing is discounted.",
+            "Lifetime revenue is not profit: compare ad costs with lifetime contribution only.",
+            "Payback is simple: acquisition cost ÷ monthly contribution."
+          ],
+          "units": {
+            "annual_churn_pct": "percent per year",
+            "annual_revenue": "currency per customer per year",
+            "annual_contribution": "currency per customer per year",
+            "horizon_years": "years",
+            "lifetime_revenue": "currency per customer, over the horizon",
+            "ltv_profit": "currency per customer, over the horizon",
+            "max_paid_cac": "currency per customer",
+            "ltv_cac_ratio": "ratio",
+            "payback_months": "months",
+            "net_after_cac": "currency per customer, over the horizon"
+          },
+          "calculator_url": "https://staspirogov.pro/tools/customer-lifetime-value-calculator/"
+        }
+      }
+    },
+    "isError": false
+  }
+}

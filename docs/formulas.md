@@ -108,6 +108,17 @@ net_after_cac  = ltv_profit − paid_cac
 
 `PAYBACK_BEYOND_HORIZON` is raised when payback takes longer than the horizon.
 
+### Yearly or monthly churn: check which one you have
+
+Monthly churn is converted to a yearly rate first. Many spreadsheets use the shorter formula "monthly contribution ÷ monthly churn", and the two do not agree. For a $100 order placed 12 times a year at a 40% margin, with 5% monthly churn:
+
+| Method | Calculation | Lifetime value |
+|---|---|---|
+| Common monthly formula | $40 a month ÷ 5% | $800 |
+| `calculate_ltv` | yearly churn 1 − 0.95^12 = 45.96%; $480 a year ÷ 45.96% | $1,044 |
+
+The result here is 31% higher. The function counts in whole years: a customer lost during the year still brings the full year's contribution. The monthly formula counts each month separately. For subscriptions and other monthly purchases the monthly figure is the more cautious one, so use it when you set a limit on acquisition cost.
+
 ## Break-even ROAS: `calculate_break_even_roas`
 
 ```

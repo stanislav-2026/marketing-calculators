@@ -1,4 +1,4 @@
-# Marketing Calculators
+# Marketing Calculators: the calculation library
 
 Seven marketing calculators as pure functions: Google Ads budget, customer acquisition cost, customer lifetime value, break-even ROAS, CPM/CPC/CTR, Shopify profit and A/B tests.
 
@@ -173,6 +173,8 @@ Output:
   payback_months: 7.5
 }
 ```
+
+With monthly churn the result is higher than the common "monthly contribution ÷ monthly churn" formula: $1,044 against $800 for a $100 monthly order, 40% margin and 5% churn. See [why](../../docs/formulas.md#yearly-or-monthly-churn-check-which-one-you-have).
 
 ### CPM, CPC and CTR
 

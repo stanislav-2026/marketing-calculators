@@ -1,0 +1,80 @@
+{
+  "prompt": "What ROAS do I need to break even on an $80 order?",
+  "tool": "show_calculator",
+  "arguments": {
+    "calculator": "calculate_break_even_roas",
+    "input": {
+      "currency": "USD",
+      "order_value": 80,
+      "product_cost": 32,
+      "fulfilment": 8,
+      "payment_pct": 3,
+      "other_variable_pct": 5,
+      "target_profit_pct": 10,
+      "ad_sales": 3000,
+      "ad_spend": 1000
+    }
+  },
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "ROAS & Break-Even ROAS Calculator | USD | formula version 1.0.0\nMetrics (unrounded):\n- contribution: 33.6 (currency per order)\n- contribution_margin_pct: 42 (percent of order value)\n- break_even_roas: 2.3809523809524 (ratio (2.5 means 250%))\n- break_even_cpa: 33.6 (currency per order)\n- target_roas: 3.125 (ratio)\n- target_cpa: 25.6 (currency per order)\n- actual_roas: 3 (ratio)\n- profit_after_ads: 260 (currency for the period, before fixed costs)\n- margin_source: calculated (calculated | input)\nAssumptions:\n- Fixed costs such as rent, salaries and app subscriptions are excluded.\n- ROAS is a ratio: 2.5 means $2.50 of sales per $1 of ads.\n- Ad sales and ad spend must cover the same period and attribution basis.\nWeb version: https://staspirogov.pro/tools/break-even-roas-calculator/"
+      }
+    ],
+    "structuredContent": {
+      "view": "calculator",
+      "calculator": "calculate_break_even_roas",
+      "scenario_a": {
+        "input": {
+          "currency": "USD",
+          "order_value": 80,
+          "product_cost": 32,
+          "fulfilment": 8,
+          "payment_pct": 3,
+          "other_variable_pct": 5,
+          "target_profit_pct": 10,
+          "ad_sales": 3000,
+          "ad_spend": 1000
+        },
+        "result": {
+          "ok": true,
+          "tool": "calculate_break_even_roas",
+          "formula_version": "1.0.0",
+          "currency": "USD",
+          "metrics": {
+            "contribution": 33.6,
+            "contribution_margin_pct": 42,
+            "break_even_roas": 2.3809523809524,
+            "break_even_cpa": 33.6,
+            "target_roas": 3.125,
+            "target_cpa": 25.6,
+            "actual_roas": 3,
+            "profit_after_ads": 260,
+            "margin_source": "calculated"
+          },
+          "warnings": [],
+          "warning_details": [],
+          "assumptions": [
+            "Fixed costs such as rent, salaries and app subscriptions are excluded.",
+            "ROAS is a ratio: 2.5 means $2.50 of sales per $1 of ads.",
+            "Ad sales and ad spend must cover the same period and attribution basis."
+          ],
+          "units": {
+            "contribution": "currency per order",
+            "contribution_margin_pct": "percent of order value",
+            "break_even_roas": "ratio (2.5 means 250%)",
+            "target_roas": "ratio",
+            "break_even_cpa": "currency per order",
+            "target_cpa": "currency per order",
+            "actual_roas": "ratio",
+            "profit_after_ads": "currency for the period, before fixed costs",
+            "margin_source": "calculated | input"
+          },
+          "calculator_url": "https://staspirogov.pro/tools/break-even-roas-calculator/"
+        }
+      }
+    },
+    "isError": false
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "prompt": "Card attached to a data tool result (host that shows the calculate_ tool output directly).",
+  "tool": "calculate_shopify_profit",
+  "arguments": {
+    "currency": "USD",
+    "order_value": 80,
+    "product_cost": 28,
+    "fulfilment": 8,
+    "ad_cost_per_order": 18,
+    "orders_per_month": 300,
+    "fixed_monthly": 150,
+    "payment_pct": 2.9,
+    "fixed_payment_fee": 0.3,
+    "refund_pct": 5,
+    "other_cost": 2
+  },
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Shopify Profit Calculator | USD | formula version 1.0.0\nMetrics (unrounded):\n- payment_fee: 2.62 (currency per order)\n- refund_cost: 4 (currency per order)\n- gross_profit: 52 (currency per order)\n- gross_margin_pct: 65 (percent of order value)\n- markup_pct: 185.71428571429 (percent of product cost)\n- contribution: 35.38 (currency per order, before ads)\n- profit_per_order: 17.38 (currency per order, after ads)\n- margin_after_ads_pct: 21.725 (percent of order value)\n- monthly_profit: 5064 (currency per month)\n- break_even_ad_cost: 35.38 (currency per order)\n- break_even_roas: 2.2611644997174 (ratio)\n- actual_roas: 4.4444444444444 (ratio, blended over all orders)\n- orders_to_cover_fixed: 9 (orders per month)\nAssumptions:\n- Ad cost per order and ROAS are blended over all orders of the store. Campaign ROAS needs revenue attributed to that campaign.\n- Refunds are estimated as a share of order value and assume the product cost is not recovered.\n- Fixed monthly costs stay even with zero orders.\n- Sales tax is excluded.\nWeb version: https://staspirogov.pro/tools/shopify-profit-calculator/"
+      },
+      {
+        "type": "text",
+        "text": "{\"ok\":true,\"tool\":\"calculate_shopify_profit\",\"formula_version\":\"1.0.0\",\"currency\":\"USD\",\"metrics\":{\"payment_fee\":2.62,\"refund_cost\":4,\"gross_profit\":52,\"gross_margin_pct\":65,\"markup_pct\":185.71428571429,\"contribution\":35.38,\"profit_per_order\":17.38,\"margin_after_ads_pct\":21.725,\"monthly_profit\":5064,\"break_even_ad_cost\":35.38,\"break_even_roas\":2.2611644997174,\"actual_roas\":4.4444444444444,\"orders_to_cover_fixed\":9},\"warnings\":[],\"warning_details\":[],\"assumptions\":[\"Ad cost per order and ROAS are blended over all orders of the store. Campaign ROAS needs revenue attributed to that campaign.\",\"Refunds are estimated as a share of order value and assume the product cost is not recovered.\",\"Fixed monthly costs stay even with zero orders.\",\"Sales tax is excluded.\"],\"units\":{\"payment_fee\":\"currency per order\",\"refund_cost\":\"currency per order\",\"gross_profit\":\"currency per order\",\"gross_margin_pct\":\"percent of order value\",\"markup_pct\":\"percent of product cost\",\"contribution\":\"currency per order, before ads\",\"profit_per_order\":\"currency per order, after ads\",\"margin_after_ads_pct\":\"percent of order value\",\"monthly_profit\":\"currency per month\",\"break_even_ad_cost\":\"currency per order\",\"break_even_roas\":\"ratio\",\"actual_roas\":\"ratio, blended over all orders\",\"orders_to_cover_fixed\":\"orders per month\"},\"calculator_url\":\"https://staspirogov.pro/tools/shopify-profit-calculator/\"}"
+      }
+    ],
+    "structuredContent": {
+      "ok": true,
+      "tool": "calculate_shopify_profit",
+      "formula_version": "1.0.0",
+      "currency": "USD",
+      "metrics": {
+        "payment_fee": 2.62,
+        "refund_cost": 4,
+        "gross_profit": 52,
+        "gross_margin_pct": 65,
+        "markup_pct": 185.71428571429,
+        "contribution": 35.38,
+        "profit_per_order": 17.38,
+        "margin_after_ads_pct": 21.725,
+        "monthly_profit": 5064,
+        "break_even_ad_cost": 35.38,
+        "break_even_roas": 2.2611644997174,
+        "actual_roas": 4.4444444444444,
+        "orders_to_cover_fixed": 9
+      },
+      "warnings": [],
+      "warning_details": [],
+      "assumptions": [
+        "Ad cost per order and ROAS are blended over all orders of the store. Campaign ROAS needs revenue attributed to that campaign.",
+        "Refunds are estimated as a share of order value and assume the product cost is not recovered.",
+        "Fixed monthly costs stay even with zero orders.",
+        "Sales tax is excluded."
+      ],
+      "units": {
+        "payment_fee": "currency per order",
+        "refund_cost": "currency per order",
+        "gross_profit": "currency per order",
+        "gross_margin_pct": "percent of order value",
+        "markup_pct": "percent of product cost",
+        "contribution": "currency per order, before ads",
+        "profit_per_order": "currency per order, after ads",
+        "margin_after_ads_pct": "percent of order value",
+        "monthly_profit": "currency per month",
+        "break_even_ad_cost": "currency per order",
+        "break_even_roas": "ratio",
+        "actual_roas": "ratio, blended over all orders",
+        "orders_to_cover_fixed": "orders per month"
+      },
+      "calculator_url": "https://staspirogov.pro/tools/shopify-profit-calculator/"
+    },
+    "isError": false
+  }
+}

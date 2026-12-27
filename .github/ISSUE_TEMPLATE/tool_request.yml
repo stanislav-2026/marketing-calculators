@@ -1,0 +1,15 @@
+name: Tool request
+description: A marketing task you repeat and would like to automate
+labels: [idea]
+body:
+  - type: textarea
+    id: task
+    attributes: { label: What do you do now and how often? }
+    validations: { required: true }
+  - type: textarea
+    id: file
+    attributes: { label: Which export or numbers do you start from?, description: Column names are enough. Do not attach real data. }
+    validations: { required: true }
+  - type: textarea
+    id: decision
+    attributes: { label: What decision does the result change? }

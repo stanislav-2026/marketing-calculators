@@ -1,0 +1,89 @@
+{
+  "prompt": "I need 10 new customers a month. 20% of leads buy, 5% of clicks become leads, a click costs $4, a customer brings $900.",
+  "tool": "show_calculator",
+  "arguments": {
+    "calculator": "calculate_google_ads_budget",
+    "input": {
+      "currency": "USD",
+      "customers": 10,
+      "close_rate_pct": 20,
+      "conversion_rate_pct": 5,
+      "cpc": 4,
+      "contribution_per_customer": 900,
+      "monthly_fee": 0,
+      "available_ad_spend": 2000
+    }
+  },
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Google Ads Budget Calculator | USD | formula version 1.0.0\nMetrics (unrounded):\n- leads: 50 (leads per month)\n- clicks: 1000 (clicks per month)\n- monthly_ad_spend: 4000 (currency per month)\n- daily_ad_spend: 131.57894736842 (currency per day)\n- cpl: 80 (currency per lead)\n- paid_cac: 400 (currency per customer)\n- cost_per_customer_with_fee: 400 (currency per customer)\n- total_monthly_cost: 4000 (currency per month)\n- profit_after_ads: 5000 (currency per month)\n- break_even_cpc: 9 (currency per click)\n- forecast_clicks: 500 (clicks per month)\n- forecast_leads: 25 (leads per month)\n- forecast_customers: 5 (customers per month)\n- forecast_daily_ad_spend: 65.789473684211 (currency per day)\nAssumptions:\n- Leads, clicks and customers are continuous forecasts, not rounded plans.\n- The daily budget is the monthly budget divided by 30.4 days.\n- Conversion rate, close rate and click price are assumed to stay the same at any volume.\n- Media spend and the management fee are shown separately.\nWeb version: https://staspirogov.pro/tools/google-ads-budget-calculator/"
+      }
+    ],
+    "structuredContent": {
+      "view": "calculator",
+      "calculator": "calculate_google_ads_budget",
+      "scenario_a": {
+        "input": {
+          "currency": "USD",
+          "customers": 10,
+          "close_rate_pct": 20,
+          "conversion_rate_pct": 5,
+          "cpc": 4,
+          "contribution_per_customer": 900,
+          "monthly_fee": 0,
+          "available_ad_spend": 2000
+        },
+        "result": {
+          "ok": true,
+          "tool": "calculate_google_ads_budget",
+          "formula_version": "1.0.0",
+          "currency": "USD",
+          "metrics": {
+            "leads": 50,
+            "clicks": 1000,
+            "monthly_ad_spend": 4000,
+            "daily_ad_spend": 131.57894736842,
+            "cpl": 80,
+            "paid_cac": 400,
+            "cost_per_customer_with_fee": 400,
+            "total_monthly_cost": 4000,
+            "profit_after_ads": 5000,
+            "break_even_cpc": 9,
+            "forecast_clicks": 500,
+            "forecast_leads": 25,
+            "forecast_customers": 5,
+            "forecast_daily_ad_spend": 65.789473684211
+          },
+          "warnings": [],
+          "warning_details": [],
+          "assumptions": [
+            "Leads, clicks and customers are continuous forecasts, not rounded plans.",
+            "The daily budget is the monthly budget divided by 30.4 days.",
+            "Conversion rate, close rate and click price are assumed to stay the same at any volume.",
+            "Media spend and the management fee are shown separately."
+          ],
+          "units": {
+            "leads": "leads per month",
+            "clicks": "clicks per month",
+            "monthly_ad_spend": "currency per month",
+            "daily_ad_spend": "currency per day",
+            "cpl": "currency per lead",
+            "paid_cac": "currency per customer",
+            "cost_per_customer_with_fee": "currency per customer",
+            "total_monthly_cost": "currency per month",
+            "profit_after_ads": "currency per month",
+            "break_even_cpc": "currency per click",
+            "forecast_clicks": "clicks per month",
+            "forecast_leads": "leads per month",
+            "forecast_customers": "customers per month",
+            "forecast_daily_ad_spend": "currency per day"
+          },
+          "calculator_url": "https://staspirogov.pro/tools/google-ads-budget-calculator/"
+        }
+      }
+    },
+    "isError": false
+  }
+}

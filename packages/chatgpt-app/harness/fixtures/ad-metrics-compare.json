@@ -1,0 +1,96 @@
+{
+  "prompt": "Compare two placements: A $500, 100,000 impressions, 1,000 clicks, 40 conversions; B $500, 40,000 impressions, 800 clicks, 50 conversions.",
+  "tool": "show_calculator",
+  "arguments": {
+    "calculator": "calculate_ad_metrics",
+    "input": {
+      "currency": "USD",
+      "mode": "compare",
+      "a": {
+        "cost": 500,
+        "impressions": 100000,
+        "clicks": 1000,
+        "conversions": 40
+      },
+      "b": {
+        "cost": 500,
+        "impressions": 40000,
+        "clicks": 800,
+        "conversions": 50
+      }
+    }
+  },
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "CPM, CPC & CTR Calculator | mode compare | USD | formula version 1.0.0\nMetrics (unrounded):\n- a.cpm: 5 (currency per 1,000 impressions)\n- a.ctr_pct: 1 (percent of impressions)\n- a.cpc: 0.5 (currency per click)\n- a.cvr_pct: 4 (percent of clicks)\n- a.cpa: 12.5 (currency per conversion)\n- b.cpm: 12.5 (currency per 1,000 impressions)\n- b.ctr_pct: 2 (percent of impressions)\n- b.cpc: 0.625 (currency per click)\n- b.cvr_pct: 6.25 (percent of clicks)\n- b.cpa: 10 (currency per conversion)\n- lower_cpa: b (a | b | tie | null)\nAssumptions:\n- The comparison is descriptive. It does not test statistical significance.\n- Both platforms must use the same conversion type, period and currency.\n- CPM is the price of 1,000 impressions, not of 1,000 people reached.\nWeb version: https://staspirogov.pro/tools/cpm-calculator/"
+      }
+    ],
+    "structuredContent": {
+      "view": "calculator",
+      "calculator": "calculate_ad_metrics",
+      "scenario_a": {
+        "input": {
+          "currency": "USD",
+          "mode": "compare",
+          "a": {
+            "cost": 500,
+            "impressions": 100000,
+            "clicks": 1000,
+            "conversions": 40
+          },
+          "b": {
+            "cost": 500,
+            "impressions": 40000,
+            "clicks": 800,
+            "conversions": 50
+          }
+        },
+        "result": {
+          "ok": true,
+          "tool": "calculate_ad_metrics",
+          "formula_version": "1.0.0",
+          "currency": "USD",
+          "mode": "compare",
+          "metrics": {
+            "a": {
+              "cpm": 5,
+              "ctr_pct": 1,
+              "cpc": 0.5,
+              "cvr_pct": 4,
+              "cpa": 12.5
+            },
+            "b": {
+              "cpm": 12.5,
+              "ctr_pct": 2,
+              "cpc": 0.625,
+              "cvr_pct": 6.25,
+              "cpa": 10
+            },
+            "lower_cpa": "b"
+          },
+          "warnings": [],
+          "warning_details": [],
+          "assumptions": [
+            "The comparison is descriptive. It does not test statistical significance.",
+            "Both platforms must use the same conversion type, period and currency.",
+            "CPM is the price of 1,000 impressions, not of 1,000 people reached."
+          ],
+          "units": {
+            "cpm": "currency per 1,000 impressions",
+            "cost": "currency",
+            "impressions": "impressions",
+            "ctr_pct": "percent of impressions",
+            "cpc": "currency per click",
+            "cvr_pct": "percent of clicks",
+            "cpa": "currency per conversion",
+            "lower_cpa": "a | b | tie | null"
+          },
+          "calculator_url": "https://staspirogov.pro/tools/cpm-calculator/"
+        }
+      }
+    },
+    "isError": false
+  }
+}

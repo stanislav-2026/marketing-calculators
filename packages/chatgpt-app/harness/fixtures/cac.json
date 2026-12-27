@@ -1,0 +1,96 @@
+{
+  "prompt": "What is the most I can pay for a customer? $1,000 order, 40% margin, 1.5 orders in the first year.",
+  "tool": "show_calculator",
+  "arguments": {
+    "calculator": "calculate_cac",
+    "input": {
+      "currency": "USD",
+      "order_value": 1000,
+      "gross_margin_pct": 40,
+      "orders_12m": 1.5,
+      "close_rate_pct": 20,
+      "conversion_rate_pct": 3,
+      "customers": 20,
+      "shipping": 0,
+      "fees_returns_pct": 0,
+      "monthly_fee": 0,
+      "income_tax_pct": 0,
+      "ad_share_pct": 30
+    }
+  },
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Customer Acquisition Cost Calculator | USD | formula version 1.0.0\nMetrics (unrounded):\n- contribution_per_order: 400 (currency per order)\n- contribution_12m: 600 (currency per customer, first 12 months)\n- max_paid_cac: 180 (currency per customer)\n- first_order_limit: 120 (currency per customer)\n- max_cpl: 36 (currency per lead)\n- max_cpc: 1.08 (currency per click)\n- leads_needed: 100 (leads per month)\n- clicks_needed: 3333.3333333333 (clicks per month)\n- budget_limit: 3600 (currency per month)\n- max_cac_with_fee: 180 (currency per customer)\n- profit_after_marketing: 8400 (currency, 12-month cohort)\n- profit_after_tax: 8400 (currency, 12-month cohort)\nAssumptions:\n- The limit is based on contribution from the first 12 months, not on the whole customer lifetime.\n- Paid CAC covers media spend of one channel. Company-wide CAC also includes other sales and marketing costs.\n- The management fee is counted for the month in which the customers are won.\n- The tax estimate applies one flat rate to a positive result and ignores everything else.\nWeb version: https://staspirogov.pro/tools/customer-acquisition-cost-calculator/"
+      }
+    ],
+    "structuredContent": {
+      "view": "calculator",
+      "calculator": "calculate_cac",
+      "scenario_a": {
+        "input": {
+          "currency": "USD",
+          "order_value": 1000,
+          "gross_margin_pct": 40,
+          "orders_12m": 1.5,
+          "close_rate_pct": 20,
+          "conversion_rate_pct": 3,
+          "customers": 20,
+          "shipping": 0,
+          "fees_returns_pct": 0,
+          "monthly_fee": 0,
+          "income_tax_pct": 0,
+          "ad_share_pct": 30
+        },
+        "result": {
+          "ok": true,
+          "tool": "calculate_cac",
+          "formula_version": "1.0.0",
+          "currency": "USD",
+          "metrics": {
+            "contribution_per_order": 400,
+            "contribution_12m": 600,
+            "max_paid_cac": 180,
+            "first_order_limit": 120,
+            "max_cpl": 36,
+            "max_cpc": 1.08,
+            "leads_needed": 100,
+            "clicks_needed": 3333.3333333333,
+            "budget_limit": 3600,
+            "max_cac_with_fee": 180,
+            "profit_after_marketing": 8400,
+            "profit_after_tax": 8400
+          },
+          "warnings": [],
+          "warning_details": [],
+          "assumptions": [
+            "The limit is based on contribution from the first 12 months, not on the whole customer lifetime.",
+            "Paid CAC covers media spend of one channel. Company-wide CAC also includes other sales and marketing costs.",
+            "The management fee is counted for the month in which the customers are won.",
+            "The tax estimate applies one flat rate to a positive result and ignores everything else."
+          ],
+          "units": {
+            "contribution_per_order": "currency per order",
+            "contribution_12m": "currency per customer, first 12 months",
+            "max_paid_cac": "currency per customer",
+            "first_order_limit": "currency per customer",
+            "max_cpl": "currency per lead",
+            "max_cpc": "currency per click",
+            "leads_needed": "leads per month",
+            "clicks_needed": "clicks per month",
+            "budget_limit": "currency per month",
+            "max_cac_with_fee": "currency per customer",
+            "profit_after_marketing": "currency, 12-month cohort",
+            "profit_after_tax": "currency, 12-month cohort",
+            "actual_paid_cac": "currency per customer",
+            "actual_cac_with_fee": "currency per customer",
+            "actual_zone": "safe | max | over | loss"
+          },
+          "calculator_url": "https://staspirogov.pro/tools/customer-acquisition-cost-calculator/"
+        }
+      }
+    },
+    "isError": false
+  }
+}

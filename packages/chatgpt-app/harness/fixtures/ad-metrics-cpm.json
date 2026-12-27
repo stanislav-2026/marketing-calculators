@@ -1,0 +1,60 @@
+{
+  "prompt": "I paid $500 for 100,000 impressions. What is the CPM?",
+  "tool": "show_calculator",
+  "arguments": {
+    "calculator": "calculate_ad_metrics",
+    "input": {
+      "currency": "USD",
+      "mode": "cpm",
+      "cost": 500,
+      "impressions": 100000
+    }
+  },
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "CPM, CPC & CTR Calculator | mode cpm | USD | formula version 1.0.0\nMetrics (unrounded):\n- cpm: 5 (currency per 1,000 impressions)\nAssumptions:\n- CPM is the price of 1,000 impressions, not of 1,000 people reached.\nWeb version: https://staspirogov.pro/tools/cpm-calculator/"
+      }
+    ],
+    "structuredContent": {
+      "view": "calculator",
+      "calculator": "calculate_ad_metrics",
+      "scenario_a": {
+        "input": {
+          "currency": "USD",
+          "mode": "cpm",
+          "cost": 500,
+          "impressions": 100000
+        },
+        "result": {
+          "ok": true,
+          "tool": "calculate_ad_metrics",
+          "formula_version": "1.0.0",
+          "currency": "USD",
+          "mode": "cpm",
+          "metrics": {
+            "cpm": 5
+          },
+          "warnings": [],
+          "warning_details": [],
+          "assumptions": [
+            "CPM is the price of 1,000 impressions, not of 1,000 people reached."
+          ],
+          "units": {
+            "cpm": "currency per 1,000 impressions",
+            "cost": "currency",
+            "impressions": "impressions",
+            "ctr_pct": "percent of impressions",
+            "cpc": "currency per click",
+            "cvr_pct": "percent of clicks",
+            "cpa": "currency per conversion",
+            "lower_cpa": "a | b | tie | null"
+          },
+          "calculator_url": "https://staspirogov.pro/tools/cpm-calculator/"
+        }
+      }
+    },
+    "isError": false
+  }
+}

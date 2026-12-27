@@ -1,0 +1,75 @@
+{
+  "prompt": "How many visitors do I need to detect a lift from 3% to 3.6%?",
+  "tool": "show_calculator",
+  "arguments": {
+    "calculator": "calculate_ab_test",
+    "input": {
+      "confidence_pct": 95,
+      "mode": "plan",
+      "baseline_pct": 3,
+      "relative_mde_pct": 20,
+      "power_pct": 80,
+      "visitors_per_day": 1000
+    }
+  },
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "A/B Test Calculator | mode plan | formula version 1.0.0\nMetrics (unrounded):\n- expected_pct: 3.6 (percent)\n- absolute_mde_pp: 0.6 (percentage points)\n- n_per_arm: 13914 (users per variant)\n- n_total: 27828 (users)\n- days: 28 (days)\nAssumptions:\n- Two-sided test of two proportions with a 50/50 split.\n- Each user is counted once and users are independent.\n- Run whole weeks and decide once, at the planned sample size. Looking early and stopping on a good day inflates false positives.\nWeb version: https://staspirogov.pro/tools/ab-test-calculator/"
+      }
+    ],
+    "structuredContent": {
+      "view": "calculator",
+      "calculator": "calculate_ab_test",
+      "scenario_a": {
+        "input": {
+          "confidence_pct": 95,
+          "mode": "plan",
+          "baseline_pct": 3,
+          "relative_mde_pct": 20,
+          "power_pct": 80,
+          "visitors_per_day": 1000
+        },
+        "result": {
+          "ok": true,
+          "tool": "calculate_ab_test",
+          "formula_version": "1.0.0",
+          "mode": "plan",
+          "metrics": {
+            "expected_pct": 3.6,
+            "absolute_mde_pp": 0.6,
+            "n_per_arm": 13914,
+            "n_total": 27828,
+            "days": 28
+          },
+          "warnings": [],
+          "warning_details": [],
+          "assumptions": [
+            "Two-sided test of two proportions with a 50/50 split.",
+            "Each user is counted once and users are independent.",
+            "Run whole weeks and decide once, at the planned sample size. Looking early and stopping on a good day inflates false positives."
+          ],
+          "units": {
+            "expected_pct": "percent",
+            "absolute_mde_pp": "percentage points",
+            "n_per_arm": "users per variant",
+            "n_total": "users",
+            "days": "days",
+            "a_pct": "percent",
+            "b_pct": "percent",
+            "delta_pp": "percentage points, B minus A",
+            "relative_lift_pct": "percent of A",
+            "z": "z-score",
+            "p_value": "two-sided probability",
+            "ci_low_pp": "percentage points",
+            "ci_high_pp": "percentage points",
+            "decision": "a | b | inconclusive | insufficient_data"
+          },
+          "calculator_url": "https://staspirogov.pro/tools/ab-test-calculator/"
+        }
+      }
+    },
+    "isError": false
+  }
+}

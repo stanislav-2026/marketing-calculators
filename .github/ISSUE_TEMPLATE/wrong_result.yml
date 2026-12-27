@@ -1,0 +1,19 @@
+name: Wrong result
+description: A calculator returned a number you believe is wrong
+labels: [formula]
+body:
+  - type: input
+    id: tool
+    attributes: { label: Calculator or function name, placeholder: calculate_ltv }
+    validations: { required: true }
+  - type: textarea
+    id: input
+    attributes: { label: Exact input, description: Made-up numbers only. Do not paste client data., render: json }
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes: { label: Result you got and result you expected }
+    validations: { required: true }
+  - type: input
+    id: source
+    attributes: { label: Where the expected result comes from, placeholder: formula, textbook or another tool }

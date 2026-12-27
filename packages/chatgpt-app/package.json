@@ -1,0 +1,35 @@
+{
+  "name": "@pirogov/marketing-calculators-chatgpt-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ChatGPT app for seven marketing calculators: the MCP tools of @pirogov/marketing-calculators-mcp plus an interactive card (MCP Apps UI resource).",
+  "type": "module",
+  "license": "MIT",
+  "author": "Stanislav Pirogov (https://staspirogov.pro/about/)",
+  "homepage": "https://staspirogov.pro/tools/",
+  "main": "./src/app.js",
+  "exports": {
+    ".": "./src/app.js",
+    "./http": "./src/http.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/http.js",
+    "start:stdio": "node src/stdio.js",
+    "harness": "node harness/server.js",
+    "record": "node scripts/record-fixtures.mjs",
+    "test": "node --test test/*.test.js",
+    "lint": "node --check src/app.js && node --check src/http.js && node --check src/stdio.js && node --check src/flows.js && node --check src/compare.js && node --check src/catalog.js && node --check src/widget.js && node --check widget/widget.js && node --check harness/server.js && node --check harness/host.js && node --check scripts/record-fixtures.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "@pirogov/marketing-calculators": "file:../core",
+    "@pirogov/marketing-calculators-mcp": "file:../mcp"
+  },
+  "devDependencies": {
+    "ajv": "8.20.0",
+    "playwright-core": "1.61.1"
+  }
+}
